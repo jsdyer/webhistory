@@ -1,16 +1,21 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "webhistory",
+  "title": "Web History",
+  "description": "Compare web page sizes, JavaScript and HTTP adoption over time. Choose two dates and try downloading a page at dial-up speeds.",
+  "category": "explorers",
+  "tags": ["web history","page weight","page size","JavaScript","HTTP Archive","HTTP/2","HTTP/3","HTTPS","mobile","desktop","technology adoption","lazy loading","dial-up","Slow Web","service workers","images"],
+  "icon": "chart-no-axes-combined",
+  "url": "/webhistory/",
+  "source": "https://github.com/jsdyer/webhistory",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "HTTP Archive reports page sizes, resource requests and technology use in desktop and mobile crawls from 2010 through November 2026.",
+    "cadence": "Historical edition"
+  },
+  "dataset": {
+    "title": "Historical desktop and mobile web measures from HTTP Archive",
+    "section": "sources"
   }
 }

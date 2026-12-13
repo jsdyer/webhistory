@@ -18,7 +18,7 @@ SLUG = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
 def metadata(root=ROOT):
     tool = json.loads((root / "tool.json").read_text(encoding="utf-8"))
     required = {"id", "title", "description", "category", "tags", "icon", "url", "source", "hosting", "access", "data_info"}
-    if not isinstance(tool, dict) or set(tool) != required:
+    if not isinstance(tool, dict) or set(tool) - {"dataset"} != required:
         raise ValueError("tool.json has missing or unknown fields")
     for key in required - {"tags", "data_info"}:
         if not isinstance(tool[key], str) or not tool[key].strip():
@@ -93,7 +93,18 @@ def render_page(page, tool, asset_prefix):
         page = page.replace(placeholder, markup if on_coolcode else "")
     if re.search(r"\{\{[A-Z_]+\}\}", page):
         raise ValueError("Unresolved template placeholder in web/index.html")
-    return add_search_metadata(page, tool)
+    datasets = []
+    if tool.get("dataset") and slug == "webhistory" and on_coolcode:
+        datasets.append({
+            "@type": "Dataset", "@id": "https://coolcode.ca/webhistory/#sources",
+            "name": tool["dataset"]["title"], "description": tool["data_info"]["detail"],
+            "isBasedOn": "https://httparchive.org/reports/",
+            "temporalCoverage": "2010-11-15/2026-11-01",
+            "creator": {"@type": "Organization", "name": "HTTP Archive"},
+            "distribution": {"@type": "DataDownload", "encodingFormat": "application/json",
+                             "contentUrl": "https://coolcode.ca/webhistory/data.json"}
+        })
+    return add_search_metadata(page, tool, category="EducationalApplication", datasets=datasets)
 
 
 def build(root=ROOT):

@@ -1,40 +1,258 @@
-import { cleanLines } from './model.mjs';
-const input = document.querySelector('#input');
-const output = document.querySelector('#output');
-const status = document.querySelector('#status');
-const copy = document.querySelector('#copy');
-function update() {
-  const result = cleanLines(input.value);
-  output.value = result.text;
-  status.textContent = result.count
-    ? `${result.count} unique ${result.count === 1 ? 'line' : 'lines'}. ${result.removed} ${result.removed === 1 ? 'duplicate' : 'duplicates'} removed.`
-    : 'Paste one item per line or restore the example.';
-  copy.disabled = result.count === 0;
-}
-input.addEventListener('input', update);
-document.querySelector('#sample').addEventListener('click', () => {
-  input.value = input.defaultValue;
-  update();
-});
-document.querySelector('#clear').addEventListener('click', () => {
-  input.value = '';
-  update();
-  input.focus();
-});
-if (navigator.clipboard && window.isSecureContext) {
-  copy.hidden = false;
-  copy.disabled = true;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(output.value);
-      status.textContent = 'Result copied.';
-    } catch {
-      output.focus();
-      output.select();
-      status.textContent = 'Copy was unavailable. The result is selected so you can copy it manually.';
+import {labels,rates,selection,move,change,rateOk,transfer,duration,crossing,csv,nearest,line} from './model.mjs';
+
+const $=id=>document.getElementById(id);
+const clients=['Desktop','Mobile'];
+const topics={bytesTotal:'Page size',bytesJs:'JavaScript',pctHttps:'Protocols',imgLazy:'Adoption',numUrls:'Crawl size'};
+const dateText=new Intl.DateTimeFormat('en-CA',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+const day=d=>dateText.format(new Date(d));
+const decimal=new Intl.NumberFormat('en-CA',{maximumFractionDigits:2});
+const compact=new Intl.NumberFormat('en-CA',{notation:'compact',maximumFractionDigits:1});
+const fmt=(val,u)=>val==null?'No reading':decimal.format(val)+(u==='%'?'%':' '+(u==='requests' && val===1?'request':u));
+const node=(tag,s,cls='')=>{const el=document.createElement(tag);if(s!=null)el.textContent=s;el.className=cls;return el};
+const link=(label,url)=>{const a=node('a',label);a.href=url;return a};
+const btn=(label,fn)=>{const b=node('button',label);b.type='button';b.onclick=fn;return b};
+const txt=(id,v)=>$(id).textContent=v;
+const group=k=>k.startsWith('reqJs')||k==='bytesJs'?'bytesJs':k==='numUrls'?k:['pctHttps','h2','h3'].includes(k)?'pctHttps':['fontDisplay','imgLazy','swControlledPages'].includes(k)?'imgLazy':'bytesTotal';
+const option=(text,val)=>new Option(text,val);
+const q=()=>Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
+let metrics,state,url,rate=53.2;
+const badges=['desktop','mobile'];
+
+function drawGraph(){
+  if(!state)return;
+  const {series,records,first,last}=state;
+  const svg=$('graph');
+  svg.replaceChildren();
+  const width=Math.max(260,svg.getBoundingClientRect().width);
+  const height=width<470?198:240, left=43, right=width-13, bottom=height-28, top=12;
+  svg.setAttribute('viewBox','0 0 '+width+' '+height);
+  const add=(tag,attrs,text)=>{
+    const n=document.createElementNS(svg.namespaceURI,tag);
+    for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+    if(text!=null)n.textContent=text;
+    svg.append(n);
+    return n;
+  };
+  const start=Date.parse(records[0].date),end=Date.parse(records.at(-1).date);
+  const x=d=>left+(right-left)*((Date.parse(d)-start)/(end-start));
+  const high=Math.max(.01,...records.flatMap(r=>r.values));
+  const scale=10**Math.floor(Math.log10(high/4));
+  const limit=Math.min(series.unit==='%'?100:Infinity,Math.ceil(high/4/scale)*4*scale);
+  const y=n=>bottom-(bottom-top)*n/limit;
+  add('rect',{x:x(first.date),y:top,width:x(last.date)-x(first.date),height:bottom-top,class:'active'});
+  for(let i=0;i<=4;i++){
+    const v=limit*i/4;
+    add('line',{x1:left,x2:right,y1:y(v),y2:y(v),class:'gridline'});
+    add('text',{x:left-6,y:y(v)+4,'text-anchor':'end'},compact.format(v));
+  }
+  const n=width>570?6:3;
+  for(let i=0;i<=n;i++){
+    const dt=new Date(start+(end-start)*i/n);
+    add('text',{x:left+(right-left)*i/n,y:height-5,'text-anchor':i===n?'end':i===0?'start':'middle'},dt.getUTCFullYear());
+  }
+  for (const d of [first,last]){
+    add('line',{x1:x(d.date),x2:x(d.date),y1:top,y2:bottom,class:'guide'});
+  }
+  for(let j=0;j<2;j++){
+    add('path',{d:line(records,j,x,y),class:badges[j]});
+    for(const row of [first,last]){
+      if(row.values[j]!=null)add('circle',{cx:x(row.date),cy:y(row.values[j]),r:4.5,class:badges[j]});
     }
+  }
+  svg.onclick=e=>{
+    const t=start+(end-start)*(e.clientX-svg.getBoundingClientRect().left-left)/(right-left);
+    setEnd(nearest(records,t));
+  };
+}
+function setEnd(j){update(move(state,'to',j))}
+function update(patch){
+  const {key,field,first,last}=state;
+  render({metric:key,field,from:first.date,to:last.date,...patch});
+}
+function describe(){
+  const {series,first,last}=state,unit=series.unit;
+  $('summary').replaceChildren();
+  clients.forEach((name,c)=>{
+    const a=first.values[c],b=last.values[c],diff=change(a,b,unit);
+    const row=node('section');
+    const badge=node('h3',name,badges[c]);
+    if (diff){
+      const str=diff.value===0?'No change':(diff.value>0?'+':'')+fmt(diff.value,diff.unit);
+      badge.append(node('span',str,'delta'));
+    }
+    row.append(badge,node('div',fmt(a,unit)+' → '+fmt(b,unit),'values'));
+    $('summary').append(row);
   });
 }
-if (input.value) update();
-// Namespace future preference storage as coolcode:<tool-id>:<key>.
-// Do not persist pasted text or uploads by default.
+function discover(){
+  const {series,last,first,field}=state;
+  const box=$('discovery');
+  box.replaceChildren();
+  if (series.unit==='KB'){
+    const idx=metrics.bytesTotal.fields.indexOf(field);
+    const whole=metrics.bytesTotal.rows[first.date]?.[0]?.[idx];
+    const js=metrics.bytesJs.rows[last.date]?.[0]?.[idx];
+    if(whole>0 && js!=null){
+      const text=day(last.date)+' desktop JavaScript ('+fmt(js,'KB')+') was '+decimal.format(js/whole*100)+'% of the size of a whole desktop page ('+fmt(whole,'KB')+') on '+day(first.date)+'. Both use the '+labels[field].toLowerCase()+'.';
+      box.append(node('b','Scripts versus a whole page'),node('span',text),
+        btn('View scripts',()=>update({metric:'bytesJs'})),btn('View pages',()=>update({metric:'bytesTotal'})));
+    }
+  }else{
+    const count=metrics.numUrls.rows[last.date];
+    if(count){
+      box.append(node('b','Crawl context'),node('span',day(last.date)+' · '+clients.map((n,c)=>n+' '+fmt(count[c]?.[0],'URLs')).join(' · ')+'. Request shares use requests as the denominator.'),
+        btn('See crawl sizes',()=>update({metric:'numUrls'})));
+    }
+  }
+  box.hidden=!box.childNodes.length;
+}
+function settings(){
+  const {key,field,first,last,series}=state;
+  const args=new URLSearchParams({metric:key,field,from:first.date,to:last.date});
+  if(series.unit==='KB'&&rateOk(rate))args.set('kbps',rate);
+  if(series.unit!=='KB'&&$('target').value!==''&&$('target').checkValidity())args.set('target',$('target').value);
+  const hash='#'+args;
+  $('share').href=hash;
+  if(location.hash!==hash)history.replaceState(null,'',hash);
+}
+function race(){
+  const out=$('race');out.replaceChildren();
+  if(!rateOk(rate)){
+    out.append(node('p','Enter a rate from 0.1 to 100,000,000 kb/s.'));return;
+  }
+  const {series,first,last}=state;
+  txt('raceText',series.name+' · '+labels[state.field]+'. Each KB represents 1,024 bytes. Divide bits by line speed to estimate transfer time. Browser work, connection setup and delays are excluded.');
+  clients.forEach((name,c)=>{
+    const a=transfer(first.values[c],rate),b=transfer(last.values[c],rate);
+    const row=node('div');
+    row.append(node('strong',name,badges[c]),node('div',(a?duration(a.seconds):'—')+' → '+(b?duration(b.seconds):'—'),'values'));
+    if(b?.href)row.append(link('Replay '+name.toLowerCase()+' in Slow Web',b.href));
+    out.append(row);
+  });
+  for(const b of $('speeds').children)b.setAttribute('aria-pressed',String(+b.value===rate));
+}
+function milestones(){
+  const out=$('milestones'),t=$('target'); out.replaceChildren();
+  if(!t.value||!t.checkValidity()){out.append(node('p','Enter a nonnegative value within the scale.'));return}
+  clients.forEach((name,c)=>{
+    const record=crossing(state.records,+t.value,c);
+    const row=node('div');row.append(node('strong',name,badges[c]));
+    if(record){
+      const index=state.records.indexOf(record);
+      row.append(btn(day(record.date)+' · '+fmt(record.values[c],state.series.unit),()=>{
+        if(index===0)update(move(state,'from',0));else setEnd(index);
+        $('title').scrollIntoView({block:'center'});
+      }));
+    }else row.append(node('span','Not reached in these crawls.'));
+    out.append(row);
+  });
+}
+function source(){
+  const {key,series,records,i,j,field,first,last}=state;
+  txt('keys','Use '+key+', the crawl date (YYYY_MM_DD), desktop or mobile, and the '+field+' column. Values are in '+series.unit+'. The CSV includes all crawls between your dates.');
+  const a=first.date.replaceAll('-','_'),b=last.date.replaceAll('-','_');
+  $('references').replaceChildren(link('HTTP Archive report','https://httparchive.org/reports/'+series.report+'?start='+a+'&end='+b+'&view=list#'+key),document.createTextNode(' · '),link('Source JSON',series.source));
+  txt('table-name',series.name+' · '+labels[field]+' · '+series.unit);
+  if(url)URL.revokeObjectURL(url);
+  url=URL.createObjectURL(new Blob([csv(state)],{type:'text/csv;charset=utf-8'}));
+  $('csv').href=url;$('csv').download=key+'-'+field+'-'+first.date+'-'+last.date+'.csv';
+  if(!$('details').open)return;
+  const frag=document.createDocumentFragment();
+  for(let k=records.length-1;k>=0;k--){
+    const r=records[k];
+    const row=node('tr');row.dataset.selected=String(k===i||k===j);
+    row.append(node('th',day(r.date)),...r.values.map(v=>node('td',v==null?'—':v)));
+    const cell=node('td');
+    if(k<records.length-1) cell.append(btn('Start',()=>update(move(state,'from',k))));
+    if(k>0)cell.append(btn('End',()=>setEnd(k)));
+    row.append(cell);frag.append(row);
+  }
+  $('rows').replaceChildren(frag);
+}
+function render(args){
+  const previous=state;
+  state=selection(metrics,args);
+  const {key,series,field,records,first,last,i,j}=state;
+  $('metric').value=key;
+  if(key!==previous?.key){
+    const values=records.map(r=>r.date);
+    $('from').replaceChildren(...values.slice(0,-1).map(v=>option(day(v),v)));
+    $('to').replaceChildren(...values.slice(1).map(v=>option(day(v),v)));
+    $('field').replaceChildren(...series.fields.map(k=>option(labels[k],k)));
+    $('field').disabled=series.fields.length===1;
+    $('target').max=series.unit==='%'?'100':'';
+    txt('thresholdLabel',series.unit==='%'?'Target percentage':series.unit==='requests'?'Target request count':'Target URL count');
+    $('target').value=series.unit==='%'?(key==='swControlledPages'?1:key==='imgLazy'||key==='h3'?25:50):series.unit==='requests'?(key==='reqJs'?15:70):1000000;
+  }
+  if(args.target!==undefined)$('target').value=args.target;
+  $('field').value=field;$('from').value=first.date;$('to').value=last.date;
+  $('end').max=records.length-1;$('end').value=j;$('end').setAttribute('aria-valuetext',day(last.date));
+  $('prev').disabled=j<=1;$('next').disabled=j===records.length-1;
+  for(const b of $('topics').children)b.setAttribute('aria-pressed',String(group(key)===b.dataset.key));
+  txt('title',series.name+' · '+labels[field].toLowerCase());
+  txt('units',series.unit==='%'?'Percent':series.unit);
+  txt('range',records[0].date.slice(0,4)+' – '+records.at(-1).date.slice(0,4));
+  txt('dates',day(first.date)+' → '+day(last.date));
+  txt('note',series.note+(series.unit==='%'?' Changes use percentage points (pp).':''));
+  describe();drawGraph();discover();
+  $('transfer').hidden=series.unit!=='KB';
+  $('threshold').hidden=series.unit==='KB';
+  if(series.unit==='KB')race();else milestones();
+  source();settings();
+}
+function restore(){
+  const args=q();
+  rate=rateOk(+args.kbps)?+args.kbps:53.2;
+  $('speed').value=rate;
+  render(args);
+}
+function start(data){
+  metrics=data.metrics;
+  for(const [k,title] of Object.entries(topics)){
+    const g=node('optgroup');g.label=title;
+    for(const [key,v] of Object.entries(metrics))if(group(key)===k)g.append(option(v.name,key));
+    $('metric').append(g);
+  }
+  for(const b of $('topics').children)b.onclick=()=>render({metric:b.dataset.key});
+  $('metric').onchange=e=>update({metric:e.target.value});
+  $('field').onchange=e=>update({field:e.target.value});
+  $('from').onchange=e=>update(move(state,'from',e.target.selectedIndex));
+  $('to').onchange=e=>setEnd(e.target.selectedIndex+1);
+  $('prev').onclick=()=>setEnd(state.j-1);
+  $('next').onclick=()=>setEnd(state.j+1);
+  $('end').oninput=e=>setEnd(+e.target.value);
+  $('full').onclick=()=>update({from:state.records[0].date,to:state.records.at(-1).date});
+  $('source-nav').onclick=e=>{e.preventDefault();$('details').open=true;$('details').scrollIntoView()};
+  $('share').onclick=async e=>{
+    e.preventDefault();
+    const share=$('share');
+    try{
+      await navigator.clipboard.writeText(share.href);
+      share.textContent='Copied';
+      txt('copied','Link copied to clipboard');
+    }catch{
+      share.textContent='Copy from address bar';
+      txt('copied','The selected link is in the address bar.');
+    }
+    setTimeout(()=>{share.textContent='Copy link';txt('copied','')},3500);
+  };
+  $('speed').oninput=e=>{rate=+e.target.value;race();settings()};
+  for(const [speed,name] of rates){
+    const button=btn(name,()=>{$('speed').value=speed;$('speed').oninput({target:$('speed')})});
+    button.value=speed;$('speeds').append(button);
+  }
+  $('target').oninput=()=>{milestones();settings()};
+  $('details').ontoggle=()=>{if($('details').open)source()};
+  $('loading').hidden=true;$('tool').hidden=false;
+  const sources=location.hash==='#sources';
+  restore();
+  if(sources)$('sources').scrollIntoView();
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==='#main'||location.hash==='#sources')return;
+    restore();
+  });
+  new ResizeObserver(drawGraph).observe($('graph'));
+}
+fetch('./data.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(start).catch(e=>{
+  $('loading').hidden=false;txt('loading','The comparison could not load. Please reload or see the source links below.');console.error(e);
+});
