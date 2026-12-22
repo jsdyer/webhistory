@@ -49,6 +49,12 @@ def exercise(browser,url,viewport):
     assert 'Not reached' in page.inner_text('#milestones')
     page.click('#graph',position={'x':105,'y':74})
     assert page.input_value('#to')!='2026-11-01'
+    page.click('a[href="#vancouver"]')
+    page.wait_for_selector('#v-plot li')
+    assert '1,160 of 1,458' in page.inner_text('#v-plot')
+    page.click('#v-controls [data-set="records"]')
+    assert '15,029 records' in page.inner_text('#v-plot')
+    assert page.locator('#v-plot li').count()==5
     page.click('#source-nav')
     page.wait_for_selector('#rows button')
     page.click('#rows button')

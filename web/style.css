@@ -148,3 +148,20 @@ footer{padding:2rem 0;font-size:.91rem}
  .feature,.feature p,.feature a,.feature .kicker{color:black;background:white}
  .scroll{max-height:none}
 }
+
+#vancouver{margin:1.5rem 0;padding:clamp(.95rem,3vw,2rem);background:var(--navy);color:white;border-radius:12px;scroll-margin-top:1rem}
+#vancouver h2{color:white;font-size:clamp(1.45rem,3vw,2rem);line-height:1.2}
+#vancouver p{max-width:82ch;margin:.9rem 0;line-height:1.55}
+#vancouver a,#vancouver .kicker{color:var(--mint)}
+#v-controls:not([hidden]){display:flex;gap:.65rem;flex-wrap:wrap;margin:1.4rem 0}
+#v-controls button{background:transparent;border-color:#a9c7da;color:white;min-height:42px}
+#v-controls button[aria-pressed=true]{background:var(--mint);color:var(--navy)}
+#v-controls button:focus-visible{outline:3px solid #ffb673;outline-offset:3px}
+#v-plot{max-width:48rem}
+#v-plot ul{padding:0;list-style:none}
+#v-plot li{display:grid;align-items:center;grid-template-columns:6rem 1fr 4rem;gap:.6rem;margin:.6rem 0;font:600 .95rem/1.5 var(--mono)}
+#v-plot li strong{text-align:right}
+#v-plot li span{background:#354861;border-radius:2px}
+#v-plot li i{display:block;min-height:1rem;min-width:1px;background:#6de6be;border-radius:2px}
+#vancouver .v-credit{border-top:1px solid #5e7888;padding-top:1rem;font-size:.92rem;color:#e1eef8}
+@media print{#vancouver{color:#111;background:white}#vancouver a,#vancouver .kicker,#vancouver h2,#vancouver .v-credit{color:#111}#v-controls{display:none!important}}

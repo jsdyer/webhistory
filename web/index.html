@@ -8,6 +8,7 @@
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
+  <script type="module" src="./vancouver.mjs"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
@@ -16,7 +17,7 @@
   <main id="main">
     <div class="mast">
       <div class="logo" aria-hidden="true"><svg viewBox="0 0 64 60" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><rect x="2" y="3" width="56" height="42" rx="4"/><rect x="8" y="9" width="44" height="30" rx="1" fill="#114450"/><path stroke="#b5f990" d="M14 17l6 6-6 6m11 0h8"/><path d="M21 46l-3 8h22l-2-8M10 55h31"/><path fill="#fdad79" stroke="#112136" d="M39 27v25l6-5 5 10 6-3-5-10h9z"/></svg></div>
-      <div><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}</div>
+      <div><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}<p><a href="#vancouver">Inside a Vancouver web archive from 2019 ↓</a></p></div>
     </div>
     <p id="loading" role="status">Opening the HTTP Archive edition…</p>
     <noscript>This comparison needs JavaScript. <a href="./data.json">Open the saved figures</a>.</noscript>
@@ -66,6 +67,18 @@
         <p id="keys"></p><p id="references"></p>
         <div class="scroll" tabindex="0" role="region" aria-label="Crawl observations"><table><caption id="table-name"></caption><thead><tr><th>Date</th><th>Desktop</th><th>Mobile</th><th>Choose</th></tr></thead><tbody id="rows"></tbody></table></div>
       </details>
+    </section>
+    <section id="vancouver" aria-labelledby="van-title" tabindex="-1">
+      <p class="kicker">City of Vancouver Archives · 2–5 January 2019</p>
+      <h2 id="van-title">Why does a 2019 web archive need files from 2017?</h2>
+      <p>A crawler can recognize content it saved before. Instead of storing the same bytes again, it can write a <strong>revisit</strong> that refers back to the earlier capture. Choose a view to see the difference between the records in one file and the dates its revisits point to.</p>
+      <div id="v-controls" role="group" aria-label="Choose Vancouver archive counts" hidden>
+        <button type="button" aria-pressed="true" data-set="years">Revisits by reference year</button>
+        <button type="button" aria-pressed="false" data-set="records">All record types</button>
+      </div>
+      <div id="v-plot" aria-live="polite"></div>
+      <p>Try replaying just this file. If a stylesheet points to an earlier capture and that original is missing, the text may appear without its layout. The counts alone cannot tell us how many pages would fail.</p>
+      <p class="v-credit">Source · <a href="https://archive-it.org/collections/8849">City of Vancouver Archives, Archive-It collection 8849</a>, job 725731, file 00000. This example covers one web archive (WARC) file, separate from the global HTTP Archive series. <a href="./vancouver.json">Check the totals and reference dates (JSON)</a> · <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000236.shtml">About WARC files</a></p>
     </section>
     <section id="sources" tabindex="-1">
       <h2>What did the crawlers see?</h2>

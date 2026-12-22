@@ -244,11 +244,14 @@ function start(data){
   $('target').oninput=()=>{milestones();settings()};
   $('details').ontoggle=()=>{if($('details').open)source()};
   $('loading').hidden=true;$('tool').hidden=false;
-  const sources=location.hash==='#sources';
+  const anchor=['#sources','#vancouver'].includes(location.hash) ? location.hash : null;
   restore();
-  if(sources)$('sources').scrollIntoView();
+  if(anchor){
+    history.replaceState(null,'',anchor);
+    $(anchor.slice(1)).scrollIntoView();
+  }
   window.addEventListener('hashchange',()=>{
-    if(location.hash==='#main'||location.hash==='#sources')return;
+    if(['#main','#sources','#vancouver'].includes(location.hash))return;
     restore();
   });
   new ResizeObserver(drawGraph).observe($('graph'));
