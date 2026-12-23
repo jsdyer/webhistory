@@ -104,6 +104,18 @@ def render_page(page, tool, asset_prefix):
             "distribution": {"@type": "DataDownload", "encodingFormat": "application/json",
                              "contentUrl": "https://coolcode.ca/webhistory/data.json"}
         })
+        datasets.append({
+            "@type": "Dataset", "@id": "https://coolcode.ca/webhistory/#vancouver",
+            "name": "Vancouver web crawl, January 2019",
+            "description": "Aggregate counts of archive records, revisit references, hourly activity "
+                           "and response formats from the City of Vancouver Archives, Archive-It job 725731.",
+            "creator": {"@type": "Organization", "name": "CoolCode"},
+            "isBasedOn": "https://archive-it.org/collections/8849",
+            "temporalCoverage": "2019-01-02/2019-01-05",
+            "spatialCoverage": "Vancouver, British Columbia, Canada",
+            "distribution": {"@type": "DataDownload", "encodingFormat": "application/json",
+                             "contentUrl": "https://coolcode.ca/webhistory/vancouver-crawl.json"}
+        })
     return add_search_metadata(page, tool, category="EducationalApplication", datasets=datasets)
 
 

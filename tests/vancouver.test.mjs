@@ -44,3 +44,31 @@ test('CSV reconciliation for each full view, including rare record types',()=>{
     }
   }
 });
+
+import crawl from '../web/vancouver-crawl.json' with {type:'json'};
+import {formats} from '../web/vancouver-formats.mjs';
+
+test('full edition windows, age bands and dates have the same revisit denominator',()=>{
+  const all=summarize(crawl);
+  assert.deepEqual(all.years,[['2017',20082],['2018',10334],['2019',5338]]);
+  assert.deepEqual(all.leading,[['2017-04-20',11033],['2017-04-21',6447]]);
+  assert.equal(share(all.leadingCount,all.total),'48.9%');
+  assert.deepEqual(windowCounts(all,'2019'),{inside:5338,outside:30416,percent:'14.9%'});
+  assert.equal(windowCounts(all,'2018').inside,15672);
+  assert.equal(all.ages.length,6);
+  assert.match(exportView(all,'ages'),/8 to 30,0,35754,0.000/);
+  assert.throws(()=>summarize({...crawl,revisitAgeDays:{sameDay:1}}));
+});
+
+test('response sizes count complete blocks, separate from compressed file sizes',()=>{
+  const {rows,total,bytes}=formats(crawl);
+  assert.equal(bytes,8462451481);
+  assert.equal(total,18253);
+  assert.equal(rows.length,10);
+  const pdf=rows.find(r=>r.key==='pdf');
+  assert.equal(share(pdf.length,bytes),'72.4%');
+  assert.equal(share(pdf.count,total),'22.1%');
+  assert.ok(rows.find(r=>r.key==='video').length>rows.find(r=>r.key==='html').length);
+  assert.throws(()=>formats({...crawl,responseFormats:{html:123}}));
+  assert.throws(()=>formats({...crawl,responseBlockBytesByFormat:{}}));
+});

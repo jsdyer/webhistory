@@ -51,34 +51,91 @@ def exercise(browser,url,viewport):
     assert page.input_value('#to')!='2026-11-01'
     page.click('a[href="#vancouver"]')
     page.wait_for_selector('#v-plot li')
-    assert '61.2%' in page.inner_text('#v-plot')
-    assert page.locator('#v-plot li').count()==15
-    assert '79.6%' in page.inner_text('#v-outside')
-    assert page.locator('#v-image').evaluate('el => el.complete && el.naturalWidth > 0')
+    assert '160,426' in page.inner_text('#v-totals')
+    assert '48.9%' in page.inner_text('#v-plot')
+    assert page.locator('#v-plot li').count()==17
+    assert '85.1%' in page.inner_text('#v-outside')
+    page.wait_for_function("document.getElementById('v-image').naturalWidth > 0")
     page.locator('#vancouver').screenshot(path=str(ROOT/'browser-checks'/f'vancouver-{viewport}.png'))
-    for first,inside,percent in [('2019','298','20.4%'),('2018','856','58.7%'),('2017','1,458','100%')]:
+    for first,inside,percent in [('2019','5,338','14.9%'),('2018','15,672','43.8%'),('2017','35,754','100%')]:
         control = page.locator(f'#v-years [data-start="{first}"]')
         control.press('Enter')
         assert control.get_attribute('aria-pressed')=='true'
-        assert page.inner_text('#v-count').startswith(inside+' of 1,458')
+        assert page.inner_text('#v-count').startswith(inside+' of 35,754')
         assert page.inner_text('#v-percent')==percent
         assert page.locator('#v-image').is_visible()==(first=='2017')
         assert page.locator('#v-page.styled').is_visible()==(first!='2019')
-        assert page.locator('#v-plot li').count()==15
+        assert page.locator('#v-plot li').count()==17
         check()
-    with page.expect_download() as download:
-        page.click('#v-csv')
-    assert '725731-00000-dates.csv' in download.value.suggested_filename
-    assert '2017-04-20,506,1458,' in download.value.path().read_text()
+
+    def export(selector, filename, value):
+        with page.expect_download() as download:
+            page.click(selector)
+        assert filename in download.value.suggested_filename
+        assert value in download.value.path().read_text()
+
+    export('#v-csv','725731-all-dates.csv','2017-04-20,11033,35754,')
     page.click('#v-controls [data-set="years"]')
-    assert '1,160 of 1,458' in page.inner_text('#v-plot')
+    assert '30,416 of 35,754' in page.inner_text('#v-plot')
     assert page.locator('#v-plot li').count()==3
     page.click('#v-controls [data-set="records"]')
-    assert '15,029 records' in page.inner_text('#v-plot')
+    assert '160,426 records' in page.inner_text('#v-plot')
     assert page.locator('#v-plot li').count()==5
     assert 'warcinfo' in page.inner_text('#v-plot')
-    assert page.locator('#v-csv').get_attribute('download').endswith('-records.csv')
+    page.click('#v-controls [data-set="ages"]')
+    assert '20,082' in page.inner_text('#v-plot')
+    export('#v-csv','all-ages.csv','366+,20082,35754,')
+    page.select_option('#v-scope','sample')
+    assert '61.2%' in page.inner_text('#v-plot')
+    assert page.locator('#v-plot li').count()==15
+    assert page.locator('[data-set="ages"]').is_hidden()
+    export('#v-csv','file-01-dates.csv','2017-04-20,506,1458,')
+    page.click('[data-set="years"]')
+    assert '1,160 of 1,458' in page.inner_text('#v-plot')
+    page.click('[data-set="records"]')
+    assert '15,029 records' in page.inner_text('#v-plot')
     check()
+    page.click('[data-view="timeline"]')
+    assert '37,859' in page.inner_text('.vt-result') and '70.1%' in page.inner_text('.vt-result')
+    page.click('.vt-option[data-value="1"]')
+    assert '6,021' in page.inner_text('.vt-result') and '17:00' in page.inner_text('.vt-result')
+    page.click('.vt-option[data-value="UTC"]')
+    assert '01:00' in page.inner_text('.vt-result')
+    page.locator('.vt-slider').press('Home')
+    assert '4,337' in page.inner_text('.vt-result')
+    page.click('.vt-peak')
+    assert '6,021' in page.inner_text('.vt-result')
+    export('.vt-csv','-hours.csv','2019-01-05T01:00:00Z,4 Jan 2019 17:00,6021')
+    check()
+    page.click('[data-view="files"]')
+    assert '1,664' in page.inner_text('.vf-files .vf-result')
+    assert page.get_attribute('#v-link','href').endswith('?view=files#vancouver')
+    page.click('[data-vf-peer="2"]')
+    assert '2,326' in page.inner_text('.vf-files .vf-result')
+    page.click('[data-vf-direction="out"]')
+    page.click('[data-vf-file="6"]')
+    assert 'No matches' in page.inner_text('.vf-files .vf-result')
+    export('.vf-csv','-file-pairs.csv','4,2,1664')
+    page.click('[data-vf-mode="groups"]')
+    assert '9,216 records' in page.inner_text('.vf-groups .vf-result')
+    page.click('[data-vf-group="1"]')
+    assert '121,704 records' in page.inner_text('.vf-groups .vf-result')
+    check()
+    page.click('[data-view="formats"]')
+    assert '72.4%' in page.inner_text('.vb-detail')
+    page.click('[data-rank="count"]')
+    assert page.locator('.vb-format').first.get_attribute('data-format')=='html'
+    page.click('[data-rank="mean"]')
+    assert page.locator('.vb-format').first.get_attribute('data-format')=='video'
+    page.click('[data-format="video"]')
+    assert '13.8%' in page.inner_text('.vb-detail')
+    export('.vb-heading .vb-csv','-formats.csv','video,32,1166646951,18253,8462451481')
+    page.click('.vb-http summary')
+    assert '2,465' in page.inner_text('.vb-http')
+    page.click('.v-method summary')
+    assert '2,901' in page.inner_text('#v-overlap')
+    check()
+    page.click('[data-view="replay"]')
     page.click('#source-nav')
     page.wait_for_selector('#rows button')
     page.click('#rows button')
@@ -97,7 +154,13 @@ def exercise(browser,url,viewport):
     page.wait_for_selector('#v-plot li')
     assert page.url.endswith('#vancouver')
     assert 0 <= page.locator('#vancouver').bounding_box()['y'] < 120
-    assert page.locator('#v-plot li').count()==15
+    assert page.locator('#v-plot li').count()==17
+    check()
+    page.goto(url+'?view=files#vancouver',wait_until='load')
+    page.wait_for_selector('#summary .values')
+    page.wait_for_selector('.vf-files .vf-result')
+    assert page.url.endswith('?view=files#vancouver')
+    assert '1,664' in page.inner_text('.vf-files .vf-result')
     check()
     print('Passed',url,viewport,flush=True)
     page.close()

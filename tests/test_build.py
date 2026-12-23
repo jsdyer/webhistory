@@ -35,6 +35,16 @@ class BuildTests(unittest.TestCase):
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
 
+    def test_vancouver_dataset_separate_from_http_archive(self):
+        build(self.root)
+        page = (self.root / "dist/index.html").read_text()
+        graph = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', page).group(1))['@graph']
+        self.assertEqual([entry['@type'] for entry in graph], ['WebApplication','Dataset','Dataset'])
+        self.assertEqual(graph[2]['temporalCoverage'],'2019-01-02/2019-01-05')
+        self.assertTrue(graph[2]['distribution']['contentUrl'].endswith('/vancouver-crawl.json'))
+        self.assertTrue((self.root/'dist/vancouver-crawl.json').is_file())
+        self.assertIn('httparchive.org',graph[1]['isBasedOn'])
+
     def test_reporting_is_scoped_to_initialized_coolcode_tools(self):
         for owner, slug, enabled in [
             ("jsdyer", "coolcode-tool-template", False),
