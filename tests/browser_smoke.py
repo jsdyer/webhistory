@@ -51,10 +51,34 @@ def exercise(browser,url,viewport):
     assert page.input_value('#to')!='2026-11-01'
     page.click('a[href="#vancouver"]')
     page.wait_for_selector('#v-plot li')
+    assert '61.2%' in page.inner_text('#v-plot')
+    assert page.locator('#v-plot li').count()==15
+    assert '79.6%' in page.inner_text('#v-outside')
+    assert page.locator('#v-image').evaluate('el => el.complete && el.naturalWidth > 0')
+    page.locator('#vancouver').screenshot(path=str(ROOT/'browser-checks'/f'vancouver-{viewport}.png'))
+    for first,inside,percent in [('2019','298','20.4%'),('2018','856','58.7%'),('2017','1,458','100%')]:
+        control = page.locator(f'#v-years [data-start="{first}"]')
+        control.press('Enter')
+        assert control.get_attribute('aria-pressed')=='true'
+        assert page.inner_text('#v-count').startswith(inside+' of 1,458')
+        assert page.inner_text('#v-percent')==percent
+        assert page.locator('#v-image').is_visible()==(first=='2017')
+        assert page.locator('#v-page.styled').is_visible()==(first!='2019')
+        assert page.locator('#v-plot li').count()==15
+        check()
+    with page.expect_download() as download:
+        page.click('#v-csv')
+    assert '725731-00000-dates.csv' in download.value.suggested_filename
+    assert '2017-04-20,506,1458,' in download.value.path().read_text()
+    page.click('#v-controls [data-set="years"]')
     assert '1,160 of 1,458' in page.inner_text('#v-plot')
+    assert page.locator('#v-plot li').count()==3
     page.click('#v-controls [data-set="records"]')
     assert '15,029 records' in page.inner_text('#v-plot')
     assert page.locator('#v-plot li').count()==5
+    assert 'warcinfo' in page.inner_text('#v-plot')
+    assert page.locator('#v-csv').get_attribute('download').endswith('-records.csv')
+    check()
     page.click('#source-nav')
     page.wait_for_selector('#rows button')
     page.click('#rows button')
@@ -65,6 +89,15 @@ def exercise(browser,url,viewport):
     page.click('button[data-key="bytesTotal"]')
     page.click('#full')
     assert 'No reading' in page.inner_text('#summary')
+    check()
+    # Enter exactly as a reader following the public link, including the async chart above it.
+    page.goto(url+'#vancouver',wait_until='domcontentloaded')
+    page.reload(wait_until='load')
+    page.wait_for_selector('#summary .values')
+    page.wait_for_selector('#v-plot li')
+    assert page.url.endswith('#vancouver')
+    assert 0 <= page.locator('#vancouver').bounding_box()['y'] < 120
+    assert page.locator('#v-plot li').count()==15
     check()
     print('Passed',url,viewport,flush=True)
     page.close()

@@ -7,8 +7,9 @@
   <title>Compare web page sizes, JavaScript and HTTP adoption through time · CoolCode</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./vancouver.css">
   <script type="module" src="./app.mjs"></script>
-  <script type="module" src="./vancouver.mjs"></script>
+  <script type="module" src="./vancouver.mjs?v=2"></script>
   {{VISIT_COUNTER}}
 </head>
 <body data-tool-id="{{TOOL_ID}}">
@@ -70,15 +71,62 @@
     </section>
     <section id="vancouver" aria-labelledby="van-title" tabindex="-1">
       <p class="kicker">City of Vancouver Archives · 2–5 January 2019</p>
-      <h2 id="van-title">Why does a 2019 web archive need files from 2017?</h2>
-      <p>A crawler can recognize content it saved before. Instead of storing the same bytes again, it can write a <strong>revisit</strong> that refers back to the earlier capture. Choose a view to see the difference between the records in one file and the dates its revisits point to.</p>
-      <div id="v-controls" role="group" aria-label="Choose Vancouver archive counts" hidden>
-        <button type="button" aria-pressed="true" data-set="years">Revisits by reference year</button>
-        <button type="button" aria-pressed="false" data-set="records">All record types</button>
+      <h2 id="van-title">Why would a 2019 web page need a file from 2017?</h2>
+      <p class="v-intro">When a crawler finds an image or other content it has saved before, it can store a <strong>revisit</strong> record pointing to the earlier copy. To display the page again, the archive may need that copy.</p>
+      <p id="v-fallback">In one Vancouver web archive file, 1,160 of 1,458 revisits point to 2017 or 2018. The dates tell us when the earlier copies were captured. They cannot tell us how many pages would load.</p>
+      <div id="v-interactive" hidden>
+        <div class="v-lab">
+          <div class="v-experiment">
+            <h3>What if you kept only 2019?</h3>
+            <p id="v-instruction">Try 2019 only. Then bring back the 2018 stylesheet and the 2017 image.</p>
+            <div id="v-years" role="group" aria-label="Years kept in the example" aria-describedby="v-instruction">
+              <button type="button" data-start="2019" aria-pressed="false">2019 only</button>
+              <button type="button" data-start="2018" aria-pressed="false">2018–19</button>
+              <button type="button" data-start="2017" aria-pressed="true">2017–19</button>
+            </div>
+            <div class="v-result" role="status" aria-atomic="true">
+              <div class="v-readout"><strong id="v-percent"></strong><span id="v-count"></span></div>
+              <div id="v-meter" aria-hidden="true"></div>
+              <p id="v-outside"></p>
+              <span class="sr" id="v-description"></span>
+            </div>
+          </div>
+          <figure class="v-demo">
+            <div class="v-window">
+              <div class="v-bar"><i aria-hidden="true"></i>Fictional page · Jan 2019</div>
+              <div id="v-page" class="styled">
+                <img id="v-image" src="./harbour.svg" width="640" height="170" alt="A ferry crossing the harbour below snow-capped peaks">
+                <div id="v-missing" hidden><span aria-hidden="true">▧</span> Harbour illustration unavailable</div>
+                <div class="v-copy">
+                  <b>Harbour walks</b>
+                  <span>Saturdays at 10 am · Meet at the pier</span>
+                </div>
+              </div>
+              <div class="v-files" aria-hidden="true">
+                <span>2019 text</span><span id="v-css">2018 styles</span><span id="v-art">2017 image</span>
+              </div>
+            </div>
+            <figcaption>The page and its files are fictional. The counts come from the City of Vancouver Archives.</figcaption>
+          </figure>
+        </div>
+        <div class="v-data">
+          <div class="v-heading">
+            <h3>Inside the Vancouver file</h3>
+            <a id="v-csv" download>Save CSV ↓</a>
+          </div>
+          <div id="v-controls" role="group" aria-label="Choose Vancouver archive counts">
+            <button type="button" aria-pressed="true" data-set="dates">Revisit dates</button>
+            <button type="button" aria-pressed="false" data-set="years">By year</button>
+            <button type="button" aria-pressed="false" data-set="records">All record types</button>
+          </div>
+          <div id="v-plot" aria-live="polite"></div>
+          <p class="v-limit">These counts cover one file from the crawl. A reference date alone can’t tell us whether the archive can retrieve a file or how many pages would load.</p>
+        </div>
       </div>
-      <div id="v-plot" aria-live="polite"></div>
-      <p>Try replaying just this file. If a stylesheet points to an earlier capture and that original is missing, the text may appear without its layout. The counts alone cannot tell us how many pages would fail.</p>
-      <p class="v-credit">Source · <a href="https://archive-it.org/collections/8849">City of Vancouver Archives, Archive-It collection 8849</a>, job 725731, file 00000. This example covers one web archive (WARC) file, separate from the global HTTP Archive series. <a href="./vancouver.json">Check the totals and reference dates (JSON)</a> · <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000236.shtml">About WARC files</a></p>
+      <div class="v-credit">
+        <p><strong>Explore the original archive</strong> · <a href="https://archive-it.org/collections/8849">City of Vancouver Archives, Archive-It collection 8849</a>. Choose a website and a capture date to browse the City’s copies. <a href="https://www.vancouverarchives.ca/2017/05/18/preserving-the-citys-website-with-archive-it/">How the City preserves its website, by Jana Grazley</a></p>
+        <p><strong>Check the figures</strong> · Job 725731, WARC file 00000. We counted record types and the dates that revisits point to (UTC). CoolCode publishes only <a href="./vancouver.json">aggregate counts (JSON)</a>. This example is separate from the global HTTP Archive charts. <a href="https://www.loc.gov/preservation/digital/formats/fdd/fdd000236.shtml">About WARC files</a></p>
+      </div>
     </section>
     <section id="sources" tabindex="-1">
       <h2>What did the crawlers see?</h2>
