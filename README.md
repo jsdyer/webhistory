@@ -29,3 +29,20 @@ The example page, *Harbour walks*, is fictional. Its HTML (2019), stylesheet (20
 The figures below the example always cover the full segment. Group by `WARC-Type` for all 15,029 records. For the 1,458 revisits, group `WARC-Refers-To-Date` by UTC date or year. For example, 506 point to 20 April 2017 and 386 to 11 July 2018. Together these two dates account for 892 / 1,458 (61.2%). To count pre-2019 references add 602 from 2017 and 558 from 2018, then divide by 1,458 (79.6%). CSV exports contain the selected grouping, count, denominator and percentage. A page or file may appear in multiple records.
 
 To reproduce these figures, tally only those two fields for the named segment and compare the result with `web/vancouver.json`. Keep original pages, URLs, headers and payloads out of the repository. Read [Jana Grazley’s account of the City’s archiving process](https://www.vancouverarchives.ca/2017/05/18/preserving-the-citys-website-with-archive-it/) and the [WARC specification](https://iipc.github.io/warc-specifications/specifications/warc-format/warc-1.1/#warc-refers-to-date).
+
+### Reproducing the counts across the delivery
+
+The offline helper in `scripts/vancouver_stats.py` runs with Python 3.10 or later, without installing packages or starting a replay server. Give it the original directory and the file count and total compressed bytes from a trusted delivery inventory. For example, in a shell with those variables set, run
+
+```sh
+python3 -I scripts/vancouver_stats.py "$ORIGINALS" --files "$FILE_COUNT" --bytes "$COMPRESSED_BYTES" --checksums "$MANIFEST" > summary.json
+```
+
+Omit `--checksums "$MANIFEST"` if there is no local sha256sum manifest. The helper reads only the selected directory and matches the original naming scheme for collection 8849, job 725731. It groups by seed and segment because each seed has its own numbering. It checks for gaps, duplicate files, bad framing and gzip errors. It verifies any supplied checksums and compares every segment 00000 with the published example. Check for exactly one match before interpreting the comparison. The offline report does not change the published edition.
+
+Only aggregate JSON goes to standard output. File numbers are local ordinals in seed and segment order. The script keeps temporary matching keys in memory. It exports no filenames, seed IDs, URLs, response text, record IDs or digests. Never commit the original delivery or a local checksum manifest.
+
+- Record days and reference dates are UTC. Age measures the difference in UTC calendar dates. Missing and invalid reference dates are counted separately.
+- Hourly and scheme counts include responses and revisits. Distinct HTTP(S) targets use exact target URI bytes across those two types. A target may be an image or script. It need not represent a page.
+- HTTP status and format are for response records only. Classification uses at most the initial 64 KiB of a block and fixed format groups. Unknown headers are counted explicitly. Block sizes include HTTP headers where present.
+- Direct links match an explicit WARC-Refers-To ID to one WARC-Record-ID anywhere in the set. File pairs use source file then target file. The separate content comparison tests exact WARC-Payload-Digest header equality against response records. A same-file match takes precedence if both locations match. Neither measure verifies replay or identifies every dependency.
