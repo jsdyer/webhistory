@@ -4,6 +4,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import os
 import shutil
+import subprocess
+import sys
 import tempfile
 import threading
 from playwright.sync_api import sync_playwright
@@ -212,6 +214,34 @@ def exercise(browser,url,viewport):
     page.wait_for_selector('#game-counts a')
     assert page.input_value('#from')=='2017-12-15' and page.input_value('#to')=='2018-12-15'
     check()
+    page.select_option('#to','2015-03-15')
+    page.wait_for_selector('#mail-counts a[href$="page=2015-03-15"]')
+    page.click('#mail-counts a[href$="page=2015-03-15"]')
+    page.wait_for_selector('#pageExample')
+    assert page.input_value('#size')=='1276.416'
+    assert page.inner_text('#estimatea')=='1 message'
+    assert page.inner_text('#estimateb')=='783 messages'
+    assert page.locator('link[rel=canonical]').get_attribute('href')=='https://coolcode.ca/webhistory/mailhistory/'
+    assert page.locator('body').get_attribute('data-tool-id')=='mailhistory'
+    assert 'page=2015-03-15' in page.get_attribute('#perma','href')
+    check()
+    page.reload()
+    page.wait_for_selector('#pageExample')
+    page.click('#pageExample a')
+    page.wait_for_selector('#mail-counts a')
+    assert page.input_value('#to')=='2015-03-15'
+    page.select_option('#to','2017-01-01')
+    assert 'No desktop page size' in page.inner_text('#mail-counts')
+    page.click('#v-directory')
+    page.wait_for_function("document.getElementById('placeName')?.textContent==='Vancouver'")
+    assert '2,603' in page.inner_text('#placeCounts')
+    assert page.locator('link[rel=canonical]').get_attribute('href')=='https://coolcode.ca/webhistory/directorydays/'
+    assert page.locator('body').get_attribute('data-tool-id')=='directorydays'
+    check()
+    page.click('a[href="../#vancouver"]')
+    page.wait_for_selector('#v-plot li')
+    assert page.url.endswith('#vancouver')
+    check()
     print('Passed',url,viewport,flush=True)
     page.close()
 
@@ -243,3 +273,7 @@ def main():
 
 if __name__=='__main__':
     main()
+    if not os.getenv('CHECK_PRODUCTION'):
+        for name in ('mailhistory','directorydays'):
+            script=ROOT/'merged'/name/'tests/browser_smoke.py'
+            subprocess.run([sys.executable,str(script)], cwd=ROOT, check=True)

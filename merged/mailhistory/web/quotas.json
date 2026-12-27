@@ -1,0 +1,427 @@
+{
+  "edition": "2026-12-23",
+  "pair": [
+    "hot-before",
+    "gmail-launch"
+  ],
+  "records": [
+    {
+      "id": "yahoo-launch",
+      "date": "1997-10-08",
+      "provider": "Yahoo! Mail",
+      "title": "Launch",
+      "tier": "Free",
+      "mb": 3,
+      "shared": false,
+      "source": "https://www.newmediawire.com/news/yahoo-expands-community-services-with-free-e-mail-3062567",
+      "note": "Built on RocketMail, the free service promised a warning when your mailbox got close to 3 MB. Yahoo’s launch release is archived on NewMediaWire."
+    },
+    {
+      "id": "sbc-main",
+      "date": "2002-09-13",
+      "provider": "SBC Yahoo!",
+      "title": "DSL primary",
+      "tier": "ISP bundle",
+      "mb": 25,
+      "shared": false,
+      "source": "https://www.newmediawire.com/news/sbc-and-yahoo-unveil-sbc-yahoo-dsl-internet-service-built-for-broadband-3067984",
+      "note": "The US broadband package gave the main account 25 MB. Each additional address had its own smaller mailbox."
+    },
+    {
+      "id": "sbc-family",
+      "date": "2002-09-13",
+      "provider": "SBC Yahoo!",
+      "title": "DSL sub-account",
+      "tier": "ISP bundle",
+      "mb": 10,
+      "shared": false,
+      "source": "https://www.newmediawire.com/news/sbc-and-yahoo-unveil-sbc-yahoo-dsl-internet-service-built-for-broadband-3067984",
+      "note": "The package included ten sub-accounts with 10 MB each. This figure is for one of those addresses."
+    },
+    {
+      "id": "jp-free-before",
+      "date": "2004-10-14",
+      "provider": "Yahoo! Japan",
+      "title": "Free · Earlier",
+      "tier": "Free",
+      "mb": 25,
+      "shared": false,
+      "source": "https://www.lycorp.co.jp/news/archive/Y/ja/ja20041014_A.pdf",
+      "note": "The Japanese announcement lists the earlier Free allowance alongside the new one. The date identifies the release, not the start of the old offer."
+    },
+    {
+      "id": "jp-free",
+      "date": "2004-10-14",
+      "provider": "Yahoo! Japan",
+      "title": "Free · Upgrade",
+      "tier": "Free",
+      "mb": 100,
+      "shared": false,
+      "source": "https://www.lycorp.co.jp/news/archive/Y/ja/ja20041014_A.pdf",
+      "note": "The Free allowance in Japan grew from 25 MB. Yahoo! Japan announced a gradual rollout into early November. Source in Japanese."
+    },
+    {
+      "id": "jp-premium-before",
+      "date": "2004-10-14",
+      "provider": "Yahoo! Japan",
+      "title": "Premium · Earlier",
+      "tier": "Paid",
+      "mb": 50,
+      "shared": false,
+      "source": "https://www.lycorp.co.jp/news/archive/Y/ja/ja20041014_A.pdf",
+      "note": "The Japanese announcement lists the earlier Premium allowance alongside the new one. The date identifies the release, not the start of the old offer."
+    },
+    {
+      "id": "jp-premium",
+      "date": "2004-10-14",
+      "provider": "Yahoo! Japan",
+      "title": "Premium · Upgrade",
+      "tier": "Paid",
+      "mb": 500,
+      "shared": false,
+      "source": "https://www.lycorp.co.jp/news/archive/Y/ja/ja20041014_A.pdf",
+      "note": "The Premium allowance in Japan grew from 50 MB. Yahoo! Japan announced a gradual rollout into early November. Source in Japanese."
+    },
+    {
+      "id": "jp-bb-before",
+      "date": "2004-10-14",
+      "provider": "Yahoo! Japan",
+      "title": "Broadband · Earlier",
+      "tier": "ISP bundle",
+      "mb": 100,
+      "shared": false,
+      "source": "https://www.lycorp.co.jp/news/archive/Y/ja/ja20041014_A.pdf",
+      "note": "The Japanese announcement lists the earlier Broadband allowance alongside the new one. The date identifies the release, not the start of the old offer."
+    },
+    {
+      "id": "jp-bb",
+      "date": "2004-10-14",
+      "provider": "Yahoo! Japan",
+      "title": "Broadband · Upgrade",
+      "tier": "ISP bundle",
+      "mb": 2000,
+      "shared": false,
+      "source": "https://www.lycorp.co.jp/news/archive/Y/ja/ja20041014_A.pdf",
+      "note": "The Broadband allowance in Japan grew from 100 MB. Yahoo! Japan announced a gradual rollout into early November. Source in Japanese."
+    },
+    {
+      "id": "hot-before",
+      "date": "2004-06-24",
+      "provider": "Hotmail",
+      "title": "Before upgrade",
+      "tier": "Free",
+      "mb": 2,
+      "shared": false,
+      "source": "https://news.microsoft.com/source/2004/06/24/msn-announces-comprehensive-worldwide-upgrade-to-msn-hotmail/",
+      "note": "Inferred from Microsoft’s June announcement. A 250 MB inbox at 125 times the previous size implies 2 MB. The date is when Microsoft described the old limit."
+    },
+    {
+      "id": "gmail-launch",
+      "date": "2004-04-01",
+      "provider": "Gmail",
+      "title": "Preview",
+      "tier": "Free",
+      "mb": 1000,
+      "shared": false,
+      "source": "https://googlepress.blogspot.com/2004/04/google-gets-message-launches-gmail.html",
+      "note": "Google explicitly equated one gigabyte to 1,000 MB for the preview. Access was initially limited."
+    },
+    {
+      "id": "hot-upgrade",
+      "date": "2004-06-24",
+      "provider": "Hotmail",
+      "title": "Summer upgrade",
+      "tier": "Free",
+      "mb": 250,
+      "shared": false,
+      "source": "https://news.microsoft.com/source/2004/06/24/msn-announces-comprehensive-worldwide-upgrade-to-msn-hotmail/",
+      "note": "Microsoft announced a gradual increase to 250 MB in multiple markets, beginning later that summer."
+    },
+    {
+      "id": "hot-plus",
+      "date": "2004-06-24",
+      "provider": "Hotmail",
+      "title": "Plus",
+      "tier": "Paid",
+      "mb": 2000,
+      "shared": false,
+      "source": "https://news.microsoft.com/source/2004/06/24/msn-announces-comprehensive-worldwide-upgrade-to-msn-hotmail/",
+      "note": "The US premium package was advertised at $19.95 per year. Offline storage on the customer’s computer is excluded."
+    },
+    {
+      "id": "fast-full04",
+      "date": "2004-08-14",
+      "provider": "Fastmail",
+      "title": "Full",
+      "tier": "Paid",
+      "mb": 600,
+      "shared": false,
+      "source": "https://www.fastmail.com/blog/massive-upgrades-up-to-2gb-storage/",
+      "note": "The Full subscription offered 600 MB for email. Its file allowance was separate."
+    },
+    {
+      "id": "fast-enh04",
+      "date": "2004-08-14",
+      "provider": "Fastmail",
+      "title": "Enhanced",
+      "tier": "Paid",
+      "mb": 2000,
+      "shared": false,
+      "source": "https://www.fastmail.com/blog/massive-upgrades-up-to-2gb-storage/",
+      "note": "The same announcement offered a higher subscription tier with 2 GB for mail."
+    },
+    {
+      "id": "apps-standard",
+      "date": "2007-10-12",
+      "provider": "Google Apps",
+      "title": "Standard & Education",
+      "tier": "Hosted",
+      "mb": 2000,
+      "shared": false,
+      "source": "https://gmail.googleblog.com/2007/10/more-gmail-storage-coming-for-all.html",
+      "note": "Google described this as the old limit for custom-domain accounts before they began to follow Gmail’s growing counter."
+    },
+    {
+      "id": "apps-premier",
+      "date": "2007-10-12",
+      "provider": "Google Apps",
+      "title": "Premier",
+      "tier": "Paid",
+      "mb": 25000,
+      "shared": false,
+      "source": "https://gmail.googleblog.com/2007/10/more-gmail-storage-coming-for-all.html",
+      "note": "Premier increased from 10 GB to 25 GB. This was the paid Google Apps tier for organizations."
+    },
+    {
+      "id": "hot-live",
+      "date": "2008-05-07",
+      "provider": "Hotmail",
+      "title": "Windows Live · CZ",
+      "tier": "Regional",
+      "mb": 5000,
+      "shared": false,
+      "source": "https://news.microsoft.com/cs-cz/2008/05/07/microsoft-rozsiruje-nabidku-sluzeb-elektronicke-posty-o-unikatni-e-mailove-schranky/",
+      "note": "Microsoft’s Czech announcement documents the Windows Live Hotmail quota offered there. The source is in Czech."
+    },
+    {
+      "id": "fast-full09",
+      "date": "2009-11-02",
+      "provider": "Fastmail",
+      "title": "Full",
+      "tier": "Paid",
+      "mb": 800,
+      "shared": false,
+      "source": "https://www.fastmail.com/blog/increased-mailbox-quota-for-accounts/",
+      "note": "Personal Full accounts grew from 600 MB to 800 MB. File space was unchanged."
+    },
+    {
+      "id": "fast-enh09",
+      "date": "2009-11-02",
+      "provider": "Fastmail",
+      "title": "Enhanced",
+      "tier": "Paid",
+      "mb": 8000,
+      "shared": false,
+      "source": "https://www.fastmail.com/blog/increased-mailbox-quota-for-accounts/",
+      "note": "The personal Enhanced mailbox increased from 6 GB to 8 GB."
+    },
+    {
+      "id": "fast-guest",
+      "date": "2010-05-30",
+      "provider": "Fastmail",
+      "title": "Guest",
+      "tier": "Free",
+      "mb": 25,
+      "shared": false,
+      "source": "https://www.fastmail.com/blog/quota-increase-for-all-accounts/",
+      "note": "The Guest mailbox increased from 10 MB to 25 MB. Later provider notices identify Guest as the former free tier."
+    },
+    {
+      "id": "fast-full10",
+      "date": "2010-05-30",
+      "provider": "Fastmail",
+      "title": "Full",
+      "tier": "Paid",
+      "mb": 1000,
+      "shared": false,
+      "source": "https://www.fastmail.com/blog/quota-increase-for-all-accounts/",
+      "note": "The provider explicitly gave 1,000 MB as the new 1 GB personal Full allowance."
+    },
+    {
+      "id": "fast-enh10",
+      "date": "2010-05-30",
+      "provider": "Fastmail",
+      "title": "Enhanced",
+      "tier": "Paid",
+      "mb": 10000,
+      "shared": false,
+      "source": "https://www.fastmail.com/blog/quota-increase-for-all-accounts/",
+      "note": "Enhanced accounts grew from 8 GB to 10 GB."
+    },
+    {
+      "id": "gmail-before",
+      "date": "2012-04-24",
+      "provider": "Gmail",
+      "title": "Before Drive launch",
+      "tier": "Free",
+      "mb": 7500,
+      "shared": false,
+      "source": "https://gmail.googleblog.com/2012/04/gmail-now-with-10-gb-of-storage-and.html",
+      "note": "The Google Drive launch announcement gives 7.5 GB as the preceding Gmail allowance."
+    },
+    {
+      "id": "gmail-ten",
+      "date": "2012-04-24",
+      "provider": "Gmail",
+      "title": "Drive launch",
+      "tier": "Free",
+      "mb": 10000,
+      "shared": false,
+      "source": "https://gmail.googleblog.com/2012/04/gmail-now-with-10-gb-of-storage-and.html",
+      "note": "The provider announced a move to 10 GB of Gmail storage over the following day. Drive had separate space."
+    },
+    {
+      "id": "gmail-pool",
+      "date": "2013-05-13",
+      "provider": "Gmail",
+      "title": "Shared pool",
+      "tier": "Free",
+      "mb": 15000,
+      "shared": true,
+      "source": "https://gmail.googleblog.com/2013/05/bringing-it-all-together-15-gb-now.html?m=0",
+      "note": "Google pooled Gmail’s 10 GB and the 5 GB shared by Drive and Google+ Photos. Using all 15 GB for mail required emptying the other services."
+    },
+    {
+      "id": "fast-lite13",
+      "date": "2013-11-13",
+      "provider": "Fastmail",
+      "title": "Lite",
+      "tier": "Paid",
+      "mb": 250,
+      "shared": false,
+      "source": "https://www.fastmail.com/blog/increased-storage-quotas-and-other-service-level-changes/",
+      "note": "The former Ad Free plan was renamed Lite. Its mailbox grew to 250 MB. The separate file quota is excluded."
+    },
+    {
+      "id": "fast-enh13",
+      "date": "2013-11-13",
+      "provider": "Fastmail",
+      "title": "Enhanced",
+      "tier": "Paid",
+      "mb": 15000,
+      "shared": false,
+      "source": "https://www.fastmail.com/blog/increased-storage-quotas-and-other-service-level-changes/",
+      "note": "The Enhanced email allowance grew from 10 GB to 15 GB, separate from its file storage."
+    },
+    {
+      "id": "fast-prem13",
+      "date": "2013-11-13",
+      "provider": "Fastmail",
+      "title": "Premier",
+      "tier": "Paid",
+      "mb": 60000,
+      "shared": false,
+      "source": "https://www.fastmail.com/blog/increased-storage-quotas-and-other-service-level-changes/",
+      "note": "Premier retained 60 GB of email storage alongside a separate 30 GB for files."
+    },
+    {
+      "id": "proton",
+      "date": "2021-12-10",
+      "provider": "Proton Mail",
+      "title": "Unlock bonus",
+      "tier": "Conditional",
+      "mb": 1000,
+      "shared": false,
+      "source": "https://proton.me/blog/get-started-mail",
+      "note": "The provider’s guide describes a free increase to 1 GB after completing setup actions. The publication date identifies the guide, which can change."
+    }
+  ],
+  "attachments": [
+    {
+      "id": "ms-free",
+      "date": "2004-06-24",
+      "title": "Hotmail · Free",
+      "amount": 10,
+      "unit": "MB",
+      "scope": "Outgoing attachment",
+      "source": "https://news.microsoft.com/source/2004/06/24/msn-announces-comprehensive-worldwide-upgrade-to-msn-hotmail/"
+    },
+    {
+      "id": "ms-plus",
+      "date": "2004-06-24",
+      "title": "Hotmail · Plus",
+      "amount": 20,
+      "unit": "MB",
+      "scope": "Outgoing attachment",
+      "source": "https://news.microsoft.com/source/2004/06/24/msn-announces-comprehensive-worldwide-upgrade-to-msn-hotmail/"
+    },
+    {
+      "id": "jp-attach-before",
+      "title": "Yahoo! Japan · Earlier",
+      "date": "2004-10-14",
+      "amount": 2.2,
+      "unit": "MB",
+      "scope": "Attachment",
+      "source": "https://www.lycorp.co.jp/news/archive/Y/ja/ja20041014_A.pdf"
+    },
+    {
+      "id": "jp-attach-after",
+      "title": "Yahoo! Japan · Upgrade",
+      "date": "2004-10-14",
+      "amount": 10,
+      "unit": "MB",
+      "scope": "Attachment",
+      "source": "https://www.lycorp.co.jp/news/archive/Y/ja/ja20041014_A.pdf"
+    },
+    {
+      "id": "fm-guest",
+      "date": "2005-03-18",
+      "title": "Fastmail · Guest & Member",
+      "amount": 10,
+      "unit": "MiB",
+      "scope": "Attachment",
+      "source": "https://www.fastmail.com/blog/major-increase-in-file-and-attachment-sizes/"
+    },
+    {
+      "id": "fm-full",
+      "date": "2005-03-18",
+      "title": "Fastmail · Full",
+      "amount": 30,
+      "unit": "MiB",
+      "scope": "Attachment",
+      "source": "https://www.fastmail.com/blog/major-increase-in-file-and-attachment-sizes/"
+    },
+    {
+      "id": "fm-enh",
+      "date": "2005-03-18",
+      "title": "Fastmail · Enhanced",
+      "amount": 50,
+      "unit": "MiB",
+      "scope": "Attachment",
+      "source": "https://www.fastmail.com/blog/major-increase-in-file-and-attachment-sizes/"
+    },
+    {
+      "id": "gmail-send",
+      "date": "2017-03-01",
+      "title": "Gmail · G Suite",
+      "amount": 25,
+      "unit": "MB",
+      "scope": "Outgoing limit",
+      "source": "https://workspaceupdates.googleblog.com/2017/03/receive-emails-of-up-to-50mb-in-gmail.html"
+    },
+    {
+      "id": "gmail-receive",
+      "date": "2017-03-01",
+      "title": "Gmail · G Suite",
+      "amount": 50,
+      "unit": "MB",
+      "scope": "Whole incoming message",
+      "source": "https://workspaceupdates.googleblog.com/2017/03/receive-emails-of-up-to-50mb-in-gmail.html"
+    }
+  ],
+  "roll": {
+    "photos": 24,
+    "photoKB": 250,
+    "extraKB": 2
+  }
+}

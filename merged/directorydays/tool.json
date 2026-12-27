@@ -1,0 +1,26 @@
+{
+  "id": "directorydays",
+  "title": "Directory Days",
+  "description": "Find a site in the 2015 web directory, compare branches with a later domain ranking or see where .ca beat .com in Canada.",
+  "category": "media",
+  "tags": [
+    "DMOZ",
+    "Open Directory Project",
+    "website directories",
+    "historical domains",
+    "Tranco",
+    "Internet history",
+    "Angelfire",
+    "Canadian places",
+    ".ca"
+  ],
+  "icon": "folder-search",
+  "url": "/directorydays/",
+  "source": "https://github.com/jsdyer/directorydays",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "reference",
+    "detail": "March 2015 DMOZ listings and Canadian place counts with exact hostname matches in Tranco’s December 23, 2026 top million."
+  }
+}

@@ -168,3 +168,16 @@ footer{padding:2rem 0;font-size:.91rem}
 #game-counts a span::before{display:inline-block;content:"";width:.65em;height:.65em;margin-right:.3em;background:#6ef1d5}
 #game-counts a span:last-child::before{background:#ffae7e}
 @media print{#game-counts a span{color:inherit}}
+
+.history-links,.old-web-links{display:flex;flex-wrap:wrap;gap:.45rem;font-weight:700;font-size:.9rem;margin-top:.7rem}
+.history-links a{padding:.53rem .85rem;border:1px solid #689893;background:#f9fffc;border-radius:.5rem;text-decoration:none;text-align:center}
+.history-links a:hover{background:#ddffb6;text-decoration:underline}
+.old-web-links{gap:.2rem 1.3rem;font-size:.86rem}
+#mail-counts a{display:block;padding:.65rem .8rem;margin-bottom:.7rem;background:#203950;border-radius:.4rem;font-size:.94rem;font-weight:700;text-decoration:none}
+#mail-counts a:hover{outline:2px solid #befc89}
+#mail-counts span{display:block;color:white;font-weight:500}
+@media(max-width:550px){
+  .history-links{display:grid;grid-template-columns:1fr 1fr;font-size:.85rem}
+  .history-links a{padding:.58rem .2rem}
+  .old-web-links{font-size:.81rem;gap:.24rem .7rem}
+}

@@ -3,7 +3,7 @@
 [Compare web pages across time](https://coolcode.ca/webhistory/). A fixed edition of HTTP Archive’s global web crawls makes the comparison independent of any particular current month's report.
 
 <!-- coolcode:guide -->
-Try the same page weight on a 53.2 kb/s modem and a faster connection. Open Slow Web to replay the transfer. Switch to JavaScript and select the 90th percentile, or explore when half of requests used HTTPS. Select two crawl dates and compare desktop with mobile. In Browser Wars, see which desktop browsers could tilt a guestbook button during those same months. Open Plugin Era to compare Flash and HTML5 arcade records by release year. The sample of sites changes over time.
+Try the same page weight on a 53.2 kb/s modem and a faster connection. Open Slow Web to replay the transfer. Switch to JavaScript and select the 90th percentile, or explore when half of requests used HTTPS. Select two crawl dates and compare desktop with mobile. In Browser Wars, see which desktop browsers could tilt a guestbook button during those same months. Open Plugin Era to compare Flash and HTML5 arcade records by release year. Use Mail History to check whether a message the size of a typical web page would fit in a 2 MB inbox. In Directory Days, compare Vancouver’s 2015 website listings with its distinct hostnames. The sample of sites changes over time.
 <!-- /coolcode:guide -->
 
 ## Browser Wars
@@ -18,6 +18,18 @@ Choose a month to inspect the releases. In the time machine, Web History shows t
 
 The Web History preview counts dated arcade entries across all publishers in the latest saved Flashpoint edition by their primary platform. The full release year applies even when the crawl and browser observations cover only part of that year. Entries can include ports with inherited dates. Archive counts cannot establish player numbers or market share. The browser link uses the last available month of the selected year. The page-size comparison uses the final desktop median observed in that year and the prior year if available. The first year links forward. Missing years stay empty.
 
+## Mail History
+
+[Put a March 2015 page in a 2004 inbox](https://coolcode.ca/webhistory/mailhistory/#compare=hot-before,gmail-launch&page=2015-03-15). At 1,246.5 KB, the median desktop page represents 1,276,416 bytes. A stored message of that size fits once in the 2 MB Hotmail allowance and 783 times in Gmail’s launch allowance of 1,000 MB. Change the message size or switch plans to try a different estimate.
+
+Choose either chart date to repeat this experiment. The comparison always uses the median desktop **whole page** transfer size, rounded to the nearest byte. It uses 1,024 bytes per HTTP Archive KB and 1,000 per mail kB. We show a gap for dates without a desktop reading. This hypothetical storage comparison leaves out delivery restrictions, encoding and any difference between transferred and stored bytes. Mail History also has a separate attachment and encoding calculator.
+
+## Directory Days
+
+[Explore Vancouver in the March 2015 directory](https://coolcode.ca/webhistory/directorydays/#place=British_Columbia/Vancouver). DMOZ editors filed 2,603 listings for 2,542 distinct hostnames under this place. Compare .ca and .com, pick another place, or search for a hostname. The archive link on the same page opens the City of Vancouver’s January 2019 crawl. The directory covers multiple sites while the crawl covers the city’s web properties. These counts measure different things.
+
+Directory Days keeps the [DMOZ contributors’ CC BY 3.0 attribution and Tranco credit](merged/directorydays/README.md#scope-and-credit). The hostname lookup loads one local data file on demand. It never visits the submitted address.
+
 ## Sources and methods
 
 [HTTP Archive](https://httparchive.org/) publishes the [page weight](https://httparchive.org/reports/page-weight), [State of the Web](https://httparchive.org/reports/state-of-the-web), [images](https://httparchive.org/reports/state-of-images) and [progressive web app](https://httparchive.org/reports/progressive-web-apps) reports. See the [project’s reuse guidance](https://discuss.httparchive.org/t/what-are-the-rights-licensing-for-data-in-http-archive/1924). Adapted by CoolCode from public summaries. HTTP Archive has no affiliation with this tool.
@@ -31,6 +43,8 @@ Browser controls and calculations use the saved dataset. A link stores the selec
 Browser Wars is maintained under `merged/browserwars/` and keeps its original statistics ID, configuration, source edition and share fragments. The [original source](https://github.com/jsdyer/browserwars/tree/2de9447) retains its Git history. Follow the [MDN refresh steps](merged/browserwars/README.md#expand-or-customize) for its historical edition. Run its unit tests inside that folder, then run the host build below from the repository root. Preview both `/` and `/browserwars/`. Run `python3 merged/browserwars/tests/browser_smoke.py` after the parent build.
 
 Plugin Era lives in `merged/pluginera/` with its own historical identifier. The [original source](https://github.com/jsdyer/pluginera/tree/ac515f768d7f3f56c63ba1cb42db1d026cdb3e04) retains its Git history. Follow the [Flashpoint import steps](merged/pluginera/README.md#expand-or-customize) in that directory. Run the two unit suites there, rebuild from the repository root and open `/pluginera/`. Run `python3 merged/pluginera/tests/browser_smoke.py` from the repository root. The parent build regenerates `game-years.json` from the three checked-in editions. Push changes together to Web History. One Pages workflow tests and publishes all sections. None of the editions needs a scheduled collector.
+
+Maintain [Mail History](merged/mailhistory/README.md#expand-or-customize) and [Directory Days](merged/directorydays/README.md#expand-or-customize) in their respective folders in `merged/`. Their [original mail](https://github.com/jsdyer/mailhistory/tree/bd06b5eb28f6300b241b0e74cc1a360e9637fb58) and [directory](https://github.com/jsdyer/directorydays/tree/ba61bda6941a524c7a44a1a2de148787920cf907) revisions document the imported editions. Preserve `mailhistory` and `directorydays` as the only section counter IDs on those pages. The root Pages job runs both sections’ Python and Node suites through `tests/test_sections.py` and the browser checks through `tests/browser_smoke.py`. The root builder publishes both child builds under `/webhistory/` with their original file names. The site redirects older public paths to the matching sections. Test both the section and the root build, then push to Web History. No separate deploy or scheduled refresh is required.
 
 Configure series in `scripts/import_reports.py` and connection speeds in `web/model.mjs`. The client derives menus and coverage from the edition. Review any new units or definitions first. For a new closed edition, set the cutoff and update the visible date range, metadata, tests and source documentation together. Run `python3 scripts/import_reports.py` for a new capture or pass a folder of saved report JSON files as the first argument to import them offline. Input files may be compressed. Only a complete validated edition replaces the previous file. There is no recurring download or new API credential.
 

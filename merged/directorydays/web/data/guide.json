@@ -1,0 +1,41 @@
+{
+  "default": "Computers",
+  "pins": {
+    "All topics": "",
+    "Computers": "Computers",
+    "Video games": "Games/Video_Games",
+    "Web directories": "Computers/Internet/Searching/Directories",
+    "Canada": "Regional/North_America/Canada",
+    "Vancouver": "Regional/North_America/Canada/British_Columbia/Localities/Vancouver",
+    "Halifax": "Regional/North_America/Canada/Nova_Scotia/Localities/Halifax"
+  },
+  "examples": [
+    "angelfire.com",
+    "winamp.com",
+    "tucows.com",
+    "geocities.com",
+    "newgrounds.com"
+  ],
+  "pageSize": 8,
+  "places": {
+    "minimums": [
+      1,
+      10,
+      25,
+      50,
+      100,
+      250,
+      500
+    ],
+    "defaultMinimum": 100,
+    "pageSize": 6,
+    "examples": [
+      "Ontario/Brantford",
+      "Ontario/Sudbury",
+      "Saskatchewan/Regina",
+      "New_Brunswick/Fredericton",
+      "Nova_Scotia/Halifax",
+      "British_Columbia/Langley"
+    ]
+  }
+}

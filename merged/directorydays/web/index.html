@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-CA" data-theme="cobalt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<title>Search the 2015 DMOZ web directory and find a domain’s category · CoolCode</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+{{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+<header><a href="../">← Web History</a><a href="#find">Find a website</a><a href="#places">Canadian places</a><a href="#notes">About the data</a></header>
+<main>
+<div class="mast"><div><div class="cap">Open Directory Project &nbsp;/&nbsp; 22 March 2015</div>
+<h1 aria-label="{{TITLE}}">Directory <em>Days</em></h1></div><div id="seal" aria-hidden="true">DMOZ<b>2015</b>EDITION</div></div>
+<p id="intro">People once organized the web into folders. Pick a subject to browse their choices, then compare the hostnames with a later ranking.</p>
+{{COMMITMENTS}}
+<div class="old-web-links" role="navigation" aria-label="Internet history" style="display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.6rem 0 .85rem;font-size:.9rem;font-weight:700;line-height:1.5">
+  <a href="../mailhistory/#compare=hot-before,gmail-launch&amp;page=2015-03-15">Would a March 2015 page fit in Hotmail?</a>
+  <a href="https://coolcode.ca/topics/what-happened-to-old-websites/">Old Web Explorer</a>
+  <a href="https://coolcode.ca/topics/what-happened-to-old-websites/#evening=2015">Spend an evening in 2015 <span aria-hidden="true">→</span></a>
+</div>
+<nav id="pins" aria-label="Featured branches"></nav>
+<section id="guide" aria-label="Directory browser">
+<div class="crumbs" id="trail"></div>
+<div id="spread">
+<article>
+<div class="cap">01 &nbsp; Browse the directory</div>
+<h2 id="heading" tabindex="-1">Opening directory…</h2>
+<div class="filters"><label>Find any topic<input type="search" id="query" placeholder="Try airports or Linux" autocomplete="off"></label><label>Sort by<select id="order"><option value="links">Listings</option><option value="hosts">Hosts</option><option value="ranked">Ranked hosts</option><option value="alpha">Name</option></select></label></div>
+<div class="line"><span id="count" role="status"></span><button id="clear" class="text">Clear search</button></div>
+<div id="branches"></div>
+<div class="line" id="paging"><button id="prev">← Back</button><span id="page"></span><button id="next">More →</button></div>
+</article>
+<article id="story">
+<div class="cap">02 &nbsp; The branch in numbers</div>
+<div id="kpis"></div>
+<h3>Which hosts made the later list?</h3>
+<div class="feature">
+<div id="grid" aria-hidden="true"></div>
+<div><strong id="percent"></strong><p id="comparison"></p><small>One square ≈ one percentage point</small></div>
+</div>
+<h3>How the listed addresses ended</h3>
+<div id="breakdown"></div>
+<button id="comparePlace" class="text" hidden></button>
+<div class="line options"><button id="pin">Pin to compare</button><a id="permalink">Branch link</a><button class="text" id="csv">Export CSV ↓</button></div>
+</article>
+</div>
+</section>
+<div id="versus" hidden></div>
+<p class="aside" id="context"></p>
+<section id="find">
+<div class="cap">03 &nbsp; The hostname index</div>
+<h2>Where was your old site filed?</h2>
+<p>A lookup groups pages from the same host. Only the hostname matters. We ignore a leading www and keep other subdomains separate.</p>
+<form id="look"><input type="text" aria-label="Website hostname or URL" id="host" autocomplete="off" maxlength="2048" spellcheck="false" placeholder="e.g. angelfire.com" required><button>Look it up →</button></form>
+<div id="examples"></div><div id="answer" role="status"></div>
+<details><summary>Try a hostname in this branch</summary><div id="sample"></div></details>
+<p class="aside">Your entry stays in this tab. Your browser requests one numbered block of the CoolCode index. No request goes to the site you enter.</p>
+</section>
+<section id="places" aria-labelledby="placeHeading">
+<div class="crumbs">04 &nbsp; Canadian places &nbsp; / &nbsp; March 2015</div>
+<div class="placeBody">
+<h2 id="placeHeading">Did .ca beat .com in your town?</h2>
+<p id="placeIntro">Opening the Canadian folders…</p>
+<div id="placeContent" hidden>
+<div class="placePresets" id="placePresets" role="group" aria-label="Featured places"></div>
+<button id="placeFind" class="text">Search all places ↓</button>
+<div class="placeSpread">
+<article aria-label="Selected place" id="placeFeature">
+<div class="cap" id="placeArea"></div>
+<h3 id="placeName" tabindex="-1"></h3>
+<p id="placeLead" role="status"></p>
+<div id="placeCounts"></div>
+<p id="placeRepeated"></p><div id="placeHost" hidden></div>
+<div class="line"><a id="placeLink">Link to this view</a><button class="text" id="placeBranch"></button></div>
+<details><summary>Check the source folder</summary><p><code id="placePath"></code></p>
+<p>Each link in this DMOZ folder or its subfolders counts as one listing. For the second chart we count each hostname once per place, ignoring a leading www. Other subdomains stay separate. The directory browser above groups some places by topic. In those cases the button opens their province or territory’s Localities folder.</p>
+<a href="https://archive.org/details/dmoz-rdf-20150327">DMOZ source archive ↗</a> · <a href="./data/localities.json">Place counts · JSON</a></details>
+</article>
+<article id="placeRanks" aria-label="Place ranking">
+<div class="placeFilters">
+<label>Find a place<input type="search" id="placeQuery" maxlength="90" autocomplete="off" placeholder="Try Halifax"></label>
+<label>Province or territory<select id="placeProvince"></select></label>
+<label>Minimum listings<select id="placeMinimum"></select></label>
+<label>Rank by<select id="placeSort"><option value="ca">.ca share</option><option value="com">.com share</option><option value="total">Total count</option></select></label>
+</div>
+<div class="units" role="group" aria-label="What to count"><button id="byListings">Listings</button><button id="byHosts">Distinct hostnames</button></div>
+<label class="switch"><input type="checkbox" id="placeFlips"> Only places where .ca and .com switch leads</label>
+<div class="line"><span id="placeMatches" role="status"></span><button id="placeReset" class="text">Reset filters</button></div>
+<button id="placeJump" class="text"></button>
+<div id="placeList"></div>
+<div class="line" id="placePaging"><button id="placeBack">← Back</button><span id="placePage"></span><button id="placeNext">More →</button></div>
+<div class="line"><button id="placeCSV" class="text">Export results · CSV ↓</button></div>
+</article>
+</div>
+<p id="placeScope"></p>
+<p id="placeMore"><a href="../#vancouver">See the City of Vancouver’s January 2019 web crawl →</a> · <a href="https://coolcode.ca/domainalmanac/tldtimeline/#left=ca&amp;right=com">When did .ca and .com first appear? ↗</a></p>
+</div>
+</div>
+</section>
+<section id="notes">
+<h2>Reading the directory</h2>
+<p id="scope"></p>
+<p><b>What counts?</b> Each link in a topic counts once, including multiple pages from a single host. A host counts once within the selected branch. It can appear in more than one child. Parent totals include direct listings. The ending chart counts listings. The grid counts distinct hostnames.</p>
+<p><b>What survived?</b> An exact match in <a href="https://tranco-list.eu/list/N4ZGW">Tranco list N4ZGW</a> shows that a hostname also appeared in the top million on 23 December 2026. A site may have changed hands or content. Unranked sites may still work. Subdomains can miss because the list groups many sites under a parent domain.</p>
+<p>The topic tree rolls up deeper paths. It keeps extra levels for Canada, video games, software and the Internet. Empty branches are hidden. The sample uses up to eight consistently chosen hosts per branch. The lookup gives up to 25 matching branches and always reports the full counts. Early websites may already have disappeared by 2015.</p>
+<p>Directory data adapted from the <a href="https://archive.org/details/dmoz-rdf-20150327">DMOZ contributors’ RDF archive</a>, marked <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>. CoolCode groups paths, strips page addresses and summarizes matches. Ranking credit to Le Pochat et al., <a href="https://tranco-list.eu/">Tranco</a>, NDSS 2019. <a href="./data/directory.json">Directory data · JSON</a></p>
+</section>
+<div class="other-tools"><strong>Keep exploring</strong><a href="https://coolcode.ca/domainalmanac/tldtimeline/">Domain extensions over time ↗</a><a href="https://coolcode.ca/internetgraveyard/">Retired websites ↗</a><a href="https://coolcode.ca/usenetatlas/">Usenet directories ↗</a></div>
+<p id="error" role="alert"></p><!-- common-use-links -->
+</main>
+<footer><a href="{{SOURCE_URL}}">Source and methods ↗</a><a href="https://coolcode.ca/">CoolCode.ca</a>{{ISSUE_LINK}}</footer>
+</body></html>

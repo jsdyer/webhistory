@@ -19,6 +19,36 @@ let metrics,state,url,rate=53.2;
 const badges=['desktop','mobile'];
 let showEra = () => {};
 let showGames = () => {};
+let showMail = () => {};
+
+async function loadMail() {
+  const [{desktopBytes,capacity}, {records}] = await Promise.all([
+    import('./mailhistory/model.mjs'), fetch('./mailhistory/quotas.json').then(r => r.json())
+  ]);
+  const plans = ['hot-before','gmail-launch'].map(id => records.find(r => r.id === id));
+  if (plans.some(plan => !plan)) throw Error('Missing the 2004 mail plans');
+  showMail = () => {
+    const box = $('mail-counts');
+    box.replaceChildren();
+    for (const {date} of [state.first, state.last]) {
+      const bytes = desktopBytes(metrics, date);
+      if (bytes === null) {
+        box.append(node('p', day(date)+' · No desktop page size for this crawl.'));
+        continue;
+      }
+      const a = link(day(date)+' · '+decimal.format(bytes/1e6)+' MB →',
+                     './mailhistory/#compare=hot-before,gmail-launch&page='+date);
+      for (const plan of plans) {
+        const count = capacity(plan.mb, bytes/1000);
+        a.append(node('span', plan.provider+' ('+decimal.format(plan.mb)+' MB) · '+
+                      decimal.format(count)+(count===1?' message':' messages')));
+      }
+      box.append(a);
+    }
+  };
+  showMail();
+}
+
 async function loadGames() {
   const [{arcadeYear}, index] = await Promise.all([
     import('./game-years.mjs'), fetch('./game-years.json').then(r => r.json())
@@ -269,7 +299,7 @@ function render(args){
   $('transfer').hidden=series.unit!=='KB';
   $('threshold').hidden=series.unit==='KB';
   if(series.unit==='KB')race();else milestones();
-  source();settings();
+  source();settings();showMail();
 }
 function restore(){
   const args=q();
@@ -322,6 +352,9 @@ function start(data){
   $('loading').hidden=true;$('tool').hidden=false;
   const anchor=['#sources','#vancouver'].includes(location.hash) ? location.hash : null;
   restore();
+  loadMail().catch(() => {
+    $('mail-counts').textContent = 'Open Mail History to inspect the original limits.';
+  });
   loadGames().catch(() => {
     $('game-counts').textContent = 'Open Plugin Era to read the saved records.';
   });
