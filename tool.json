@@ -1,9 +1,9 @@
 {
   "id": "webhistory",
   "title": "Web History",
-  "description": "Compare page sizes, JavaScript, HTTPS and browser support over time. Try dial-up speeds or play the Browser Wars guestbook quiz.",
+  "description": "Compare page sizes and browser support over time. Try dial-up speeds, play Browser Wars or find when HTML5 overtook Flash in an archive of games.",
   "category": "explorers",
-  "tags": ["web history","page weight","page size","JavaScript","HTTP Archive","HTTP/2","HTTP/3","HTTPS","mobile","desktop","technology adoption","lazy loading","dial-up","Slow Web","service workers","images","Browser Wars","CSS","browser compatibility","MDN","guestbook quiz"],
+  "tags": ["web history","page weight","page size","JavaScript","HTTP Archive","HTTP/2","HTTP/3","HTTPS","mobile","desktop","technology adoption","lazy loading","dial-up","Slow Web","service workers","images","Browser Wars","CSS","browser compatibility","MDN","guestbook quiz","Plugin Era","Flashpoint","Flash games","HTML5","Shockwave","Java applets","Newgrounds","Kongregate","Internet history","browser plug-ins"],
   "icon": "chart-no-axes-combined",
   "url": "/webhistory/",
   "source": "https://github.com/jsdyer/webhistory",
@@ -11,7 +11,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "HTTP Archive reports page sizes, resource requests and technology use in desktop and mobile crawls from 2010 through November 2026. Browser Wars uses desktop releases and CSS support records from MDN.",
+    "detail": "HTTP Archive reports page sizes, resource requests and technology use in desktop and mobile crawls from 2010 through November 2026. Browser Wars uses desktop releases and CSS support records from MDN. Plugin Era compares Flashpoint Archive records from March 2024 and December 2026.",
     "cadence": "Historical edition"
   },
   "dataset": {

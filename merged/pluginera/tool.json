@@ -1,0 +1,26 @@
+{
+  "id": "pluginera",
+  "title": "Plugin Era",
+  "description": "Compare Flash, Java and HTML5 by release year or publisher. Trace how new records and revised dates changed the Flashpoint archive.",
+  "category": "media",
+  "tags": [
+    "Flashpoint",
+    "Flash games",
+    "HTML5",
+    "Shockwave",
+    "Java applets",
+    "Newgrounds",
+    "Kongregate",
+    "Internet history",
+    "browser plug-ins"
+  ],
+  "icon": "gamepad-2",
+  "url": "/pluginera/",
+  "source": "https://github.com/jsdyer/pluginera",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "reference",
+    "detail": "Flashpoint Archive database snapshots from March 2024 and December 2026, grouped by release year, platform and selected publisher labels."
+  }
+}

@@ -210,8 +210,26 @@ function openLab(data) {
   // The quiz and MDN lab remain usable if the optional HTTP Archive edition fails.
   const line = new URLSearchParams(location.hash.slice(1)).get('kbps');
   let showCrawl = () => {};
+  let showGames = () => {};
+  async function loadGames() {
+    const [{arcadeYear}, index] = await Promise.all([
+      import('../game-years.mjs'), fetch('../game-years.json').then(r => r.json())
+    ]);
+    showGames = month => {
+      const year = month.slice(0,4);
+      const row = arcadeYear(index, year);
+      $('#games-year').hidden = !row;
+      if (!row) return;
+      const jump = $('#games-link');
+      jump.href = '../'+row.href;
+      jump.textContent = 'Flashpoint arcade entries dated '+year+' · '+
+          row.Flash.toLocaleString('en-CA')+' Flash, '+row.HTML5.toLocaleString('en-CA')+' HTML5 →';
+    };
+    showGames(selectedMonth(db, state));
+  }
   const card = $('#crawl-card');
   async function loadCrawls() {
+    loadGames().catch(() => { $('#games-year').hidden = true; });
     const [{pageMonth}, data] = await Promise.all([
       import('../eras.mjs'), fetch('../data.json').then(r => r.json())
     ]);
@@ -247,6 +265,7 @@ function openLab(data) {
   function renderHistory() {
     const {month, through, properties, rows, available, supported} = snapshot(db,state);
     showCrawl(month);
+    showGames(month);
     renderChanges(month);
     $('#month-status').textContent = '';
     $('#month-link').hidden = true;

@@ -186,6 +186,32 @@ def exercise(browser,url,viewport):
     assert page.input_value('#speed')=='128'
     assert page.input_value('#era-effect')=='filter'
     check()
+    page.click('#game-switch')
+    assert page.input_value('#from')=='2017-12-15'
+    assert page.input_value('#to')=='2018-12-15'
+    assert '1,531 Flash' in page.inner_text('#game-counts')
+    assert '1,573 HTML5' in page.inner_text('#game-counts')
+    page.locator('#game-counts a').last.click()
+    page.wait_for_selector('#same-pages')
+    assert page.inner_text('#numA')=='1,091' and page.inner_text('#numB')=='1,573'
+    assert '1,847.98 KB' in page.inner_text('#same-date')
+    assert page.locator('link[rel=canonical]').get_attribute('href')=='https://coolcode.ca/webhistory/pluginera/'
+    assert page.locator('body').get_attribute('data-tool-id')=='pluginera'
+    check()
+    page.click('#same-browsers')
+    page.wait_for_selector('#games-link')
+    assert page.input_value('#month')=='2018-12'
+    assert '1,573 HTML5' in page.inner_text('#games-link')
+    page.select_option('#year','2004')
+    page.click('#games-link')
+    page.wait_for_selector('#same-browsers')
+    assert page.inner_text('#yearVal')=='2004'
+    assert page.is_hidden('#same-pages') and 'No saved' in page.inner_text('#same-date')
+    page.get_by_role('button',name='Flash & HTML5',exact=True).click()
+    page.click('#same-pages')
+    page.wait_for_selector('#game-counts a')
+    assert page.input_value('#from')=='2017-12-15' and page.input_value('#to')=='2018-12-15'
+    check()
     print('Passed',url,viewport,flush=True)
     page.close()
 

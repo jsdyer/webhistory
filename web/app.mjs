@@ -18,6 +18,38 @@ const q=()=>Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
 let metrics,state,url,rate=53.2;
 const badges=['desktop','mobile'];
 let showEra = () => {};
+let showGames = () => {};
+async function loadGames() {
+  const [{arcadeYear}, index] = await Promise.all([
+    import('./game-years.mjs'), fetch('./game-years.json').then(r => r.json())
+  ]);
+  showGames = () => {
+    const box = $('game-counts');
+    box.replaceChildren(node('p', 'Flashpoint arcade entries · Edition '+day(index.edition)));
+    for (const year of new Set([state.first.date.slice(0,4), state.last.date.slice(0,4)])) {
+      const row = arcadeYear(index, year);
+      if (!row) {
+        box.append(node('p', year+' · No dated arcade entries.'));
+        continue;
+      }
+      const a = link('', './'+row.href);
+      a.append(node('b', year+' →'), node('span', decimal.format(row.Flash)+' Flash'),
+               node('span', decimal.format(row.HTML5)+' HTML5'));
+      const bar = node('meter');
+      bar.max = row.Flash + row.HTML5 || 1;
+      bar.value = row.Flash;
+      bar.setAttribute('aria-label', 'Flash entries out of these two platforms in '+year);
+      box.append(a);
+      if (row.Flash + row.HTML5) box.append(bar);
+    }
+  };
+  const before = index.pages['2017'], after = index.pages['2018'];
+  if (before && after) {
+    $('game-switch').onclick = () => render({metric:'bytesTotal', field:'p50', from:before.date, to:after.date});
+    $('game-switch').disabled = false;
+  }
+  showGames();
+}
 async function loadBrowsers() {
   const [{browserMonth}, browserModel, data] = await Promise.all([
     import('./eras.mjs'), import('./browserwars/model.mjs'),
@@ -150,6 +182,7 @@ function settings(){
   if (css && css!=='transform' && /^[a-z-]{1,55}$/.test(css)) args.set('css',css);
   const hash='#'+args;
   showEra();
+  showGames();
   $('share').href=hash;
   if(location.hash!==hash)history.replaceState(null,'',hash);
 }
@@ -289,6 +322,9 @@ function start(data){
   $('loading').hidden=true;$('tool').hidden=false;
   const anchor=['#sources','#vancouver'].includes(location.hash) ? location.hash : null;
   restore();
+  loadGames().catch(() => {
+    $('game-counts').textContent = 'Open Plugin Era to read the saved records.';
+  });
   loadBrowsers().catch(() => {
     $('era-results').textContent = 'Compatibility preview unavailable. Open Browser Wars to retry.';
   });

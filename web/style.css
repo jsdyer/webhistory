@@ -157,3 +157,14 @@ footer{padding:2rem 0;font-size:.91rem}
 #era-results meter{display:block;width:100%;height:1.2rem;margin:.25rem 0 .8rem}
 #era-results p{margin:.3rem 0 .8rem}
 @media print{#era-results strong{color:inherit}}
+
+#game-switch{margin-top:.55rem}
+#game-counts a{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.35rem .75rem;align-items:center;font-variant-numeric:tabular-nums}
+#game-counts a span{color:white}
+#game-counts meter{display:block;width:100%;height:1rem;margin:.25rem 0 1rem}
+#game-counts meter::-webkit-meter-bar{background:#ffae7e}
+#game-counts meter::-webkit-meter-optimum-value{background:#6ef1d5}
+#game-counts meter::-moz-meter-bar{background:#6ef1d5}
+#game-counts a span::before{display:inline-block;content:"";width:.65em;height:.65em;margin-right:.3em;background:#6ef1d5}
+#game-counts a span:last-child::before{background:#ffae7e}
+@media print{#game-counts a span{color:inherit}}

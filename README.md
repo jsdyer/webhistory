@@ -3,7 +3,7 @@
 [Compare web pages across time](https://coolcode.ca/webhistory/). A fixed edition of HTTP Archive’s global web crawls makes the comparison independent of any particular current month's report.
 
 <!-- coolcode:guide -->
-Try the same page weight on a 53.2 kb/s modem and a faster connection. Open Slow Web to replay the transfer. Switch to JavaScript and select the 90th percentile, or explore when half of requests used HTTPS. Select two crawl dates and compare desktop with mobile. In Browser Wars, see which desktop browsers could tilt a guestbook button during those same months. The sample of sites changes over time.
+Try the same page weight on a 53.2 kb/s modem and a faster connection. Open Slow Web to replay the transfer. Switch to JavaScript and select the 90th percentile, or explore when half of requests used HTTPS. Select two crawl dates and compare desktop with mobile. In Browser Wars, see which desktop browsers could tilt a guestbook button during those same months. Open Plugin Era to compare Flash and HTML5 arcade records by release year. The sample of sites changes over time.
 <!-- /coolcode:guide -->
 
 ## Browser Wars
@@ -11,6 +11,12 @@ Try the same page weight on a 53.2 kb/s modem and a faster connection. Open Slow
 [Try the guestbook quiz](https://coolcode.ca/webhistory/browserwars/#button=shadow&view=play) or [open the time machine in July 2013](https://coolcode.ca/webhistory/browserwars/#month=2013-07&view=history&feature=transform&prefix=0). The host uses the same MDN edition and support calculation as the [Browser Wars lab](merged/browserwars/README.md). Compare the two crawl months with the standard spelling of each CSS property. Each recorded desktop family contributes one release, the most recent by date as of month-end or the edition cutoff. Support does not measure browser usage or website adoption.
 
 Choose a month to inspect the releases. In the time machine, Web History shows the final available desktop median in that calendar month, in KB, and transfer time at the selected speed. With no speed in the fragment, the estimate uses 53.2 kb/s. Months without a crawl show a coverage note. The return link compares the selected month with the latest crawl, or the first crawl if already viewing the latest. Both datasets stay in this browser. The month, effect and line rate pass between pages as URL fragments.
+
+## Plugin Era
+
+[Compare the 2017 and 2018 crawls](https://coolcode.ca/webhistory/#metric=bytesTotal&field=p50&from=2017-12-15&to=2018-12-15). In the December 2026 Flashpoint Archive edition, Flash led HTML5 by 156 arcade entries dated 2017. HTML5 led by 482 entries dated 2018. [Inspect the 2018 records](https://coolcode.ca/webhistory/pluginera/#a=Flash&b=HTML5&year=2018&library=arcade), choose another platform or publisher, or look at the [2007 changes between editions](https://coolcode.ca/webhistory/pluginera/#a=Flash&b=HTML5&year=2007&library=arcade&inspect=changes).
+
+The Web History preview counts dated arcade entries across all publishers in the latest saved Flashpoint edition by their primary platform. The full release year applies even when the crawl and browser observations cover only part of that year. Entries can include ports with inherited dates. Archive counts cannot establish player numbers or market share. The browser link uses the last available month of the selected year. The page-size comparison uses the final desktop median observed in that year and the prior year if available. The first year links forward. Missing years stay empty.
 
 ## Sources and methods
 
@@ -22,7 +28,9 @@ Browser controls and calculations use the saved dataset. A link stores the selec
 
 ## Expand or customize
 
-Browser Wars is maintained under `merged/browserwars/` and keeps its original statistics ID, configuration, source edition and share fragments. The [original source](https://github.com/jsdyer/browserwars/tree/2de9447) retains its Git history. Follow the [MDN refresh steps](merged/browserwars/README.md#expand-or-customize) for its historical edition. Run its unit tests inside that folder, then run the host build below from the repository root. Preview both `/` and `/browserwars/`. Run `python3 merged/browserwars/tests/browser_smoke.py` after the parent build. Push both sets of changes together to Web History. Its one Pages workflow tests both apps and publishes a single site. Neither edition needs a scheduled collector.
+Browser Wars is maintained under `merged/browserwars/` and keeps its original statistics ID, configuration, source edition and share fragments. The [original source](https://github.com/jsdyer/browserwars/tree/2de9447) retains its Git history. Follow the [MDN refresh steps](merged/browserwars/README.md#expand-or-customize) for its historical edition. Run its unit tests inside that folder, then run the host build below from the repository root. Preview both `/` and `/browserwars/`. Run `python3 merged/browserwars/tests/browser_smoke.py` after the parent build.
+
+Plugin Era lives in `merged/pluginera/` with its own historical identifier. The [original source](https://github.com/jsdyer/pluginera/tree/ac515f768d7f3f56c63ba1cb42db1d026cdb3e04) retains its Git history. Follow the [Flashpoint import steps](merged/pluginera/README.md#expand-or-customize) in that directory. Run the two unit suites there, rebuild from the repository root and open `/pluginera/`. Run `python3 merged/pluginera/tests/browser_smoke.py` from the repository root. The parent build regenerates `game-years.json` from the three checked-in editions. Push changes together to Web History. One Pages workflow tests and publishes all sections. None of the editions needs a scheduled collector.
 
 Configure series in `scripts/import_reports.py` and connection speeds in `web/model.mjs`. The client derives menus and coverage from the edition. Review any new units or definitions first. For a new closed edition, set the cutoff and update the visible date range, metadata, tests and source documentation together. Run `python3 scripts/import_reports.py` for a new capture or pass a folder of saved report JSON files as the first argument to import them offline. Input files may be compressed. Only a complete validated edition replaces the previous file. There is no recurring download or new API credential.
 

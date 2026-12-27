@@ -1,0 +1,260 @@
+{
+  "snapshots": [
+    {
+      "date": "2024-03-20",
+      "url": "https://download.flashpointarchive.org/flashpoint.sqlite",
+      "file": "flashpoint.sqlite",
+      "sha256": "e101e5cb012b54ac9f2e8a2e20909ed467e27c88a1e5eb1159d1187e34919686",
+      "expected": {
+        "arcade": 169962,
+        "theatre": 30370
+      }
+    },
+    {
+      "date": "2026-12-20",
+      "url": "https://download.flashpointarchive.org/archive/databases/14.0.3/flashpoint.sqlite",
+      "file": "v14.0.3.sqlite",
+      "sha256": "93553adda9b12261a43b5905ba84192d522e308c01bf167734be650a07af7e56",
+      "expected": {
+        "arcade": 187459,
+        "theatre": 34226
+      }
+    }
+  ],
+  "publishers": [
+    "123Bee",
+    "123Chase",
+    "123peppy",
+    "8BGames",
+    "Adam Saltsman / Adam Atomic",
+    "Addicting Games",
+    "Andkon Arcade",
+    "AOL",
+    "ArcadeTown",
+    "Armor Games",
+    "BBC",
+    "BBC / CBeebies",
+    "Bennett Foddy",
+    "Big Fish Games",
+    "Bored.com",
+    "Bubblebox",
+    "Cartoon Network",
+    "CBC",
+    "Club Penguin",
+    "Color Girl Games",
+    "Cool Math Games",
+    "DeviantArt",
+    "Disney",
+    "DressUpGameSite",
+    "DressUpWho",
+    "EA",
+    "Electronic Arts",
+    "Emergent Studios",
+    "Ena Game Studio",
+    "FASCO-CS",
+    "FreeOnlineGames",
+    "Friv",
+    "Funbrain",
+    "Gabriele Cirulli",
+    "Game Jolt",
+    "GameHouse",
+    "GameMonetize",
+    "GameRival",
+    "Games for Girlz",
+    "Games2Rule",
+    "Games2Win",
+    "gamesgrow.com",
+    "GirlGames",
+    "Globo.com",
+    "Google",
+    "Hasbro",
+    "HiddenOGames",
+    "inXile Entertainment",
+    "itch.io",
+    "ITCOW 360",
+    "Java4K.com",
+    "Jetix",
+    "Kizi",
+    "Kongregate",
+    "LEGO",
+    "Mattel",
+    "Melting-Mindz",
+    "Microsoft",
+    "Miniclip",
+    "Mojang",
+    "Mozilla",
+    "MSN",
+    "MTV",
+    "NASA",
+    "National Geographic",
+    "Neopets",
+    "Newgrounds",
+    "Nickelodeon",
+    "Ninja Kiwi",
+    "Nintendo",
+    "Nitrome",
+    "PBS Kids",
+    "PlayFirst",
+    "Pogo",
+    "PopCap",
+    "RainbowDressup",
+    "Roiworld",
+    "Scratch",
+    "Shockwave",
+    "Shockwave.com",
+    "Sony",
+    "StarSue",
+    "TotalJerkface",
+    "Valve",
+    "Warner Bros.",
+    "WB Kids",
+    "XGen Studios",
+    "Y8",
+    "Yahoo!",
+    "Yahoo! Games"
+  ],
+  "examples": [
+    {
+      "id": "08143aa7-f3ae-45b0-a1d4-afa4ac44c845",
+      "name": "Alien Hominid"
+    },
+    {
+      "id": "9d46e1e9-12bf-4d1d-ad2e-1e9aafb81484",
+      "name": "Gold Miner"
+    },
+    {
+      "id": "bbd64607-aac2-4c3e-b701-fa6d1b5d2fb8",
+      "name": "Stick RPG"
+    },
+    {
+      "id": "e81790de-75f6-4e37-8e6b-786b73957b9a",
+      "name": "Defend Your Castle"
+    },
+    {
+      "id": "1ffd6111-b3ae-4590-8580-2e28e7384771",
+      "name": "Diner Dash"
+    },
+    {
+      "id": "2d21f724-00d5-49cd-bb48-0cf0a0abfea5",
+      "name": "MotherLoad"
+    },
+    {
+      "id": "9bb4ffad-8084-45c2-a285-a4ce1a771e02",
+      "name": "Crimson Room"
+    },
+    {
+      "id": "6fc7e1fc-f0c8-4dfd-a94f-3cfe127ce707",
+      "name": "Drag Racer V3"
+    },
+    {
+      "id": "8cbb824f-73f1-49fe-9390-79e2295e4598",
+      "name": "The Fancy Pants Adventures: World 1"
+    },
+    {
+      "id": "8c4877a3-76d1-492e-84ba-5fa2d4bdadca",
+      "name": "Raft Wars"
+    },
+    {
+      "id": "fe4ad6ce-74ab-4756-8ca3-0d0a755d2c16",
+      "name": "Bloons"
+    },
+    {
+      "id": "228087d3-c291-4a87-82e6-c6ffd3d4d2f6",
+      "name": "The Impossible Quiz"
+    },
+    {
+      "id": "0f691c8b-57ff-45e3-a063-f807d2365c26",
+      "name": "Desktop Tower Defense"
+    },
+    {
+      "id": "bc9c7103-551e-7a8f-9cae-39b0fbe4f892",
+      "name": "Monkey Kick Off"
+    },
+    {
+      "id": "887fa483-b9f9-489d-ac5f-7c88335c7946",
+      "name": "Curveball"
+    },
+    {
+      "id": "ed9444ec-496c-44b3-bdd8-c780c491fc3b",
+      "name": "Line Rider"
+    },
+    {
+      "id": "d0dee3fc-6bce-49c8-8408-06c763b1109a",
+      "name": "QWOP"
+    },
+    {
+      "id": "37351c3a-6603-463c-c694-46e6792ed872",
+      "name": "Minecraft Classic"
+    },
+    {
+      "id": "ca5c0488-f894-4f2f-b92c-95ec4f836eaa",
+      "name": "Canabalt"
+    },
+    {
+      "id": "c47c045e-f1c5-4f16-befb-98aaf80cb920",
+      "name": "Duck Life"
+    },
+    {
+      "id": "2686de77-6b3c-4718-b57b-9ba01a8bf255",
+      "name": "Happy Wheels"
+    },
+    {
+      "id": "07921a2f-26fd-4364-9671-ee0c8d256ec1",
+      "name": "Bloons TD 5"
+    },
+    {
+      "id": "d6ed400a-a711-420f-9ebb-21f475d88087",
+      "name": "The Maze"
+    },
+    {
+      "id": "e8eeabf8-0c5b-74d6-3f62-b85ecdabd7cf",
+      "name": "2048"
+    },
+    {
+      "id": "215c9f84-905e-4d3e-bac8-4b381d27f0e7",
+      "name": "Line Rider"
+    },
+    {
+      "id": "4dd2237a-48a1-4377-8b17-40ff268f20ba",
+      "name": "The Impossible Quiz"
+    },
+    {
+      "id": "b448cbec-8a0e-4abf-96cf-4a12b41b6818",
+      "name": "Happy Wheels"
+    }
+  ],
+  "presets": [
+    {
+      "label": "Flash & HTML5",
+      "a": "Flash",
+      "b": "HTML5",
+      "year": 2018
+    },
+    {
+      "label": "Shockwave & Java",
+      "a": "Shockwave",
+      "b": "Java",
+      "year": 2000
+    },
+    {
+      "label": "Newgrounds & Kongregate",
+      "by": "publisher",
+      "a": "Newgrounds",
+      "b": "Kongregate",
+      "year": 2007
+    },
+    {
+      "label": "Disney & Nickelodeon",
+      "by": "publisher",
+      "a": "Disney",
+      "b": "Nickelodeon",
+      "year": 2009
+    },
+    {
+      "label": "Unity & Silverlight",
+      "a": "Unity",
+      "b": "Silverlight",
+      "year": 2013
+    }
+  ]
+}

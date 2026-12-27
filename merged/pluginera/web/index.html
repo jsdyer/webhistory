@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en-CA" data-theme="cobalt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="referrer" content="no-referrer">
+<title>Explore Flash, Shockwave and Java games by year and publisher · CoolCode</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+{{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+<a class="skip" href="#main">Skip to content</a>
+<header><a href="https://coolcode.ca/">← CoolCode</a><a href="../">Web History</a><a href="{{SOURCE_URL}}">Source code ↗</a></header>
+<main id="main">
+<div class="hero">
+<div>
+<h1>{{TITLE}}</h1>
+<p>When did HTML5 overtake Flash in the archive? Pick two platforms or publishers and move through the release years.</p>
+{{COMMITMENTS}}
+<div class="old-web-links" role="navigation" aria-label="Internet history" style="display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.6rem 0 .85rem;font-size:.9rem;font-weight:700;line-height:1.5">
+  <a href="https://coolcode.ca/topics/what-happened-to-old-websites/">Old Web Explorer</a>
+  <a href="https://coolcode.ca/topics/what-happened-to-old-websites/#evening=2004">Spend an evening in 2004 <span aria-hidden="true">→</span></a>
+</div>
+</div>
+<div class="stamp" aria-hidden="true"><img src="./favicon.svg" width="114" height="114" alt=""></div>
+</div>
+<noscript>This interactive chart needs JavaScript. The <a href="./data/catalogue.json">data file</a> is available separately.</noscript>
+<p role="status" id="loading">Reading the Flashpoint catalogue…</p>
+<div hidden id="app">
+<div class="presets" id="presets" aria-label="Example comparisons"></div>
+<div class="controls">
+<label>Compare<select id="by"><option value="platform">Platforms</option><option value="publisher">Publishers</option></select></label>
+<label>Library<select id="library"><option value="arcade">Arcade · games</option><option value="theatre">Theatre · animations</option><option value="both">Both libraries</option></select></label>
+<label><span id="limitLabel">Publisher</span><select id="scope"></select></label>
+<label>Archive edition<select id="edition"></select></label>
+</div>
+
+<section id="console" aria-label="Compare release years">
+<div class="topline"><span id="chartTitle"></span><a href="https://flashpointarchive.org/search" id="source">Flashpoint Archive ↗</a></div>
+<div class="versus">
+<div class="side"><label><span class="symbol" aria-hidden="true"></span> <span id="leftLabel">Platform A</span><select id="a"></select></label><div class="result"><strong id="numA"></strong><span id="pctA"></span></div></div>
+<div class="yearbox"><span>Release year</span><output id="yearVal" for="year"></output></div>
+<div class="side right"><label><span class="symbol" aria-hidden="true"></span> <span id="rightLabel">Platform B</span><select id="b"></select></label><div class="result"><strong id="numB"></strong><span id="pctB"></span></div></div>
+</div>
+<div class="chart" id="draw"></div>
+<div class="scrub">
+<button id="prev" aria-label="Previous release year"></button>
+<label for="year" class="skip">Release year</label><input type="range" step="1" id="year">
+<button id="next" aria-label="Next release year"></button>
+</div>
+<div class="row"><p id="outcome" role="status"></p><button id="cross">Next lead change</button></div>
+<div id="last"></div>
+<p class="caption" id="basis"></p>
+</section>
+<aside id="same-year" hidden aria-label="Web History in the selected year">
+<strong id="same-date"></strong>
+<a id="same-pages" href="../"></a>
+<a id="same-browsers" href="../browserwars/"></a>
+</aside>
+<div class="row actions"><div><button id="share">Copy link</button> <button id="download">Save CSV</button></div><a id="permalink">Open this comparison ↗</a></div>
+<p id="shareInfo" role="status"></p>
+<section class="history" id="ledger" hidden>
+<div class="row"><h2>How did <span id="audit-year"></span> change years later?</h2><div><button id="rewind"></button> <button id="forward"></button></div></div>
+<p id="audit-scope"></p>
+<div id="changes"></div>
+<div class="row"><a id="traceLink">Link to this breakdown</a><button id="traceCSV">Save breakdown · CSV</button></div>
+<p>Each bar counts records entering or leaving this year and selection. Both panels use the same scale. An old record can appear on a chart for the first time when an editor adds a release year.</p>
+<details><summary>Follow the record IDs</summary>
+<p>We matched <code>game.id</code> in the two Flashpoint databases. A record that gained a usable year counts once in that row, even if other fields changed. Other moves can reflect a different year, library, platform or publisher. A missing ID can mean a deletion, merger or a new identifier. Only the labels and dates in the archive are compared.</p>
+<p id="links" class="row"></p>
+<a href="./data/catalogue.json">Paired counts · JSON</a>
+</details></section>
+<h2>What else was there in <span id="rankYear"></span>?</h2>
+<p id="rankNote"></p>
+<div class="split">
+<section class="panel" aria-label="Year ranking">
+<div class="row"><h3 id="rankTitle">Top platforms</h3><label>Replace<select id="target"><option value="a">Left</option><option value="b">Right</option></select></label></div>
+<div id="ranks"></div><button id="more">Show more</button>
+</section>
+<section class="panel" aria-label="Missing years">
+<h3>Mind the missing dates</h3>
+<p>Only dated entries reach the chart. The bars below show how much of each selection has a usable year.</p>
+<div id="coverage"></div>
+</section>
+</div>
+<details id="sheet"><summary>Read the numbers by year</summary>
+<div id="numbers"></div>
+</details>
+<section class="history">
+<h2>How the archive changed</h2>
+<p id="versionsIntro"></p>
+<div id="versions"></div>
+<p>Differences can reflect additions, corrections or removals. A record can move between years or labels.</p>
+</section>
+<section class="history">
+<h2>Remember these?</h2>
+<p>Try an example from this edition. Each button shows its platform against another one in the same release year. Check the publisher and date on the linked archive page.</p>
+<div id="examples"></div><button id="allExamples">Show all examples</button>
+</section>
+<section class="history" id="notes">
+<h2>Behind the counts</h2>
+<p id="meta"></p>
+<p>These are preserved entries, including different versions of the same title. The arcade library includes games and interactive works. Theatre includes animations. The mix reflects what was preserved and catalogued. It cannot measure player numbers or market share.</p>
+<p>Each record counts once under its primary platform. A port can carry an earlier work’s release year, even a date before the listed platform existed. Recent years can be incomplete. The chart uses years recorded by the archive and leaves missing years out. An empty year means the selection has no dated records there.</p>
+<p id="publishers"></p>
+<p>Percentage shares use all dated records in the selected year, library and filter. “Next lead change” jumps to the next year the other side takes the lead, skipping ties and wrapping at the end. The peak button jumps to the earliest year with the highest count.</p>
+<p>Source · <a href="https://flashpointarchive.org/">Flashpoint Archive</a> · <a href="https://download.flashpointarchive.org/">Database directory</a> · <a href="https://download.flashpointarchive.org/archive/databases/">Historical files</a> · <a href="./data/catalogue.json" download>Download all counts (JSON)</a></p>
+<p>Selections run in this tab. Shared links include only the selected catalogue options. Opening an external link takes you to Flashpoint. This page uses metadata only and runs no archived games or plug-ins.</p>
+</section>
+<!-- common-use-links -->
+<div class="other-tools"><strong>Keep exploring</strong><a href="../browserwars/">Compare old browsers ↗</a><a href="https://coolcode.ca/sharewareshelf/">Time a dial-up download ↗</a><a href="https://coolcode.ca/stillplayable/">Check a retired game ↗</a></div>
+</div>
+</main>
+<footer><a href="{{SOURCE_URL}}">Code and methods ↗</a>{{ISSUE_LINK}}</footer>
+</body></html>

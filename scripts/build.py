@@ -11,6 +11,7 @@ import tempfile
 from urllib.parse import urlsplit
 
 from navigation import finish_navigation
+from game_years import write_years
 from search_metadata import add_search_metadata
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -154,11 +155,11 @@ def build(root=ROOT):
             body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
             (directory / "index.html").write_text(body, encoding="utf-8")
         if tool["id"] == "webhistory" and root == ROOT:
-            lab = root / "merged/browserwars"
-            subprocess.run([sys.executable, str(lab / "scripts/build.py")], check=True)
-            shutil.copytree(lab / "dist", stage / "browserwars")
-            if not (stage / "browserwars/data/compat.json").is_file():
-                raise ValueError("Browser Wars needs its saved MDN edition")
+            for section in ("browserwars", "pluginera"):
+                lab = root / "merged" / section
+                subprocess.run([sys.executable, str(lab / "scripts/build.py")], check=True)
+                shutil.copytree(lab / "dist", stage / section)
+            write_years(stage)
         if is_coolcode(tool):
             finish_navigation(stage)
         (stage / ".nojekyll").touch()
