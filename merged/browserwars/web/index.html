@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en-CA" data-theme="cobalt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <title>Browser Wars · Guestbook game and CSS history · CoolCode</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./button.css">
+  <script type="module" src="./app.mjs"></script>
+  {{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+  <a class="skip" href="#main">Skip to content</a>
+  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions</a></header>
+  <main id="main">
+    <div class="hero">
+      <div>
+        <span class="tag">The old web <span aria-hidden="true">/</span> CSS lab</span>
+        <h1>{{TITLE}}</h1>
+        <p class="intro">{{DESCRIPTION}}</p>
+        {{COMMITMENTS}}
+        <div class="old-web-links" role="navigation" aria-label="Internet history" style="display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.6rem 0 .85rem;font-size:.9rem;font-weight:700;line-height:1.5">
+          <a href="../">Compare page sizes in Web History</a>
+          <a href="https://coolcode.ca/topics/what-happened-to-old-websites/">Old Web Explorer</a>
+          <a href="https://coolcode.ca/topics/what-happened-to-old-websites/#evening=2004">Spend an evening in 2004 <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="pixel" aria-hidden="true"><img src="./favicon.svg" width="104" height="104" alt=""></div>
+    </div>
+    <noscript>This comparison needs JavaScript. The source and compatibility records are available below.</noscript>
+    <p id="loading" role="status">Opening the compatibility records…</p>
+    <div id="workspace" hidden>
+      <nav class="play-nav" aria-label="Choose an activity">
+        <button id="go-game">Play</button>
+        <button id="go-lab">Compare ↓</button>
+        <button id="go-time">Time machine ↓</button>
+      </nav>
+      <section id="button-game" hidden aria-labelledby="button-heading">
+        <div class="deck-top">
+          <select id="button-round" aria-label="Choose a round"></select>
+          <span id="button-score"></span>
+        </div>
+        <p id="button-warning" role="status" hidden>This challenge is unavailable in this edition. Try the opening pair.</p>
+        <div id="game-board">
+          <div class="artboard">
+            <div class="monitor">
+              <div class="screen">
+                <b aria-hidden="true">Sunset Club</b>
+                <button id="target" aria-label="Sign guestbook preview, show the plain button" aria-pressed="false">Sign guestbook</button>
+                <span class="pixel-pointer" aria-hidden="true"></span>
+                <span id="target-note" aria-hidden="true">Press to see it plain</span>
+              </div>
+              <div class="bezel" aria-hidden="true"><span></span><b>CC•2000</b><i></i></div>
+            </div>
+            <div id="effects" role="group" aria-label="Change the guestbook button"></div>
+            <label class="prefix-choice"><input type="checkbox" id="game-prefix"> Allow browser-specific spellings</label>
+          </div>
+          <div class="questions">
+            <h2 id="button-heading" tabindex="-1">Who could draw this button?</h2>
+            <div id="button-play">
+              <p id="button-question"></p>
+              <div id="guess-group">
+                <button id="guess-left"></button>
+                <button id="guess-right"></button>
+                <button id="guess-both">Both</button>
+                <button id="guess-neither">Neither</button>
+              </div>
+            </div>
+            <div id="button-answer" hidden>
+              <h3 id="button-result" tabindex="-1" role="status"></h3>
+              <div id="button-matches"></div>
+              <p id="button-finding"></p>
+              <div class="button-actions">
+                <button id="button-next">Next pair →</button>
+                <button id="button-details">Compare ↓</button>
+              </div>
+            </div>
+            <div class="game-links">
+              <button id="button-again" hidden>Guess again</button>
+              <button id="button-surprise">Shuffle</button>
+              <button id="button-copy">Copy link</button>
+            </div>
+            <p id="button-shared" role="status"></p>
+            <input hidden readonly type="text" id="button-link" aria-label="Share this challenge">
+          </div>
+        </div>
+        <div class="game-notes">
+          <p id="button-sources"></p>
+          <p>Desktop support only. Your browser draws the sample.</p>
+        </div>
+      </section>
+      <h2 class="lab-heading" id="compare-label" tabindex="-1">Compare two releases</h2>
+      <div id="examples" aria-label="Try a comparison" role="group"></div>
+      <section id="studio" aria-label="Compare how the button looks">
+        <div class="toolbar">
+          <label>Choose an effect<select id="effect"></select></label>
+          <label class="switch"><input type="checkbox" id="prefix"><span>Allow vendor prefixes</span></label>
+          <button id="use-versions">Quiz this pair ↑</button>
+          <button id="swap">⇄ Swap</button>
+          <button id="copy">Copy link</button>
+        </div>
+        <div id="copy-status" role="status"></div>
+        <input type="text" id="link" aria-label="Link to this comparison" hidden readonly>
+        <div id="mini" aria-hidden="true"><div class="mini-left"></div><div class="mini-right"></div></div>
+        <div id="pair"></div>
+        <div id="verdict" aria-live="polite"></div>
+      </section>
+      <div class="model-note">Your browser draws both illustrations using one CSS property at a time. The windows show the same imaginary homepage. The styling outside the button stays fixed.</div>
+      <section class="section" id="history" aria-labelledby="time-title">
+        <div class="tag">Time machine</div>
+        <h2 id="time-title">What worked that month?</h2>
+        <div class="toolbar calendar">
+          <label>Month<select id="month"></select></label>
+          <label>Year<select id="year"></select></label>
+          <label>Track an effect<select id="track-effect"></select></label>
+          <label class="switch"><input type="checkbox" id="track-prefix">Allow vendor prefixes</label>
+        </div>
+        <div class="scrubber">
+          <button id="earlier">← Previous change</button>
+          <span id="first-year"></span>
+          <input type="range" id="scrub" min="0" aria-label="Browse months">
+          <span id="last-year"></span>
+          <button id="later">Next change →</button>
+        </div>
+        <div id="landmarks" role="group" aria-label="First recorded releases"><span>Jump to the first recorded release of</span></div>
+        <p id="snapshot-tally" role="status"></p>
+        <p id="movement" class="caption" hidden></p>
+        <div class="legend">
+          <span class="standard">Standard</span>
+          <span class="prefixed">Prefixed</span>
+          <span class="disabled">Prefix off</span>
+          <span class="absent">No support</span>
+        </div>
+        <div id="standings"></div>
+        <aside id="crawl-card" hidden aria-labelledby="crawl-title">
+          <b id="crawl-title">How big was a page that month?</b>
+          <p id="crawl-stats"></p>
+          <a id="crawl-link" href="../">Compare desktop page sizes in Web History →</a>
+        </aside>
+        <div class="after">
+          <button id="see-pair"></button>
+          <button id="copy-month">Copy month link</button>
+          <button id="save-month">Month CSV ↓</button>
+        </div>
+        <div id="month-status" role="status"></div>
+        <input type="text" id="month-link" aria-label="Link to this month" hidden readonly>
+        <p class="caption" id="month-note"></p>
+        <p class="caption" id="reversal" hidden>Try <a id="opera-link">Opera’s July 2013 reversal</a>. Version 12.1 understood plain <code>transform</code>. Version 15 needed a prefix again. Use Next change to find out when it came back.</p>
+      </section>
+      <section class="section" id="races">
+        <div class="tag">Release timeline</div>
+        <h2 id="chart-title"></h2>
+        <p id="chart-note"></p>
+        <div id="race"></div>
+        <p class="caption">The first qualifying release in each desktop family is a starting point. Features can disappear and return. Select individual versions above to check gaps.</p>
+      </section>
+      <section class="section">
+        <div class="tag">Property checklist</div>
+        <h2>What else changed?</h2>
+        <p id="tally"></p>
+        <div class="compare" id="compare">
+          <div class="subhead"><b>Try a property</b><b id="a"></b><b id="b"></b></div>
+          <div id="matrix"></div>
+        </div>
+        <div class="after"><button id="export">Download comparison CSV ↓</button><a href="./data/compat.json">All selected records (JSON)</a></div>
+      </section>
+    </div>
+    <section class="section" id="sources">
+      <h2>How to read the results</h2>
+      <p id="edition"></p>
+      <p>In the game, choose one or more button effects. A release needs all the selected properties to match. Turn on browser-specific spellings to allow prefixes. Compare opens the selected releases and one of those effects in the lab. IE means Internet Explorer. The month link shows the same effect in the time machine. Quiz this pair takes your browsers back into the game. It uses the lab effect if it’s one of the four illustrated effects, or defaults to a text shadow.</p>
+      <p>The answer also shows the first month when each selected family’s latest desktop release supported the full design. That month can precede a later loss of support. A pair from one family uses that family alone. The score counts the first guess per featured pair in this tab and resets on reload. Change an effect or the spelling rule for unscored practice.</p>
+      <p>A vendor prefix is an extra bit of a property name specific to a browser engine. Firefox 3 understood <code>-moz-border-radius</code>. It needed the prefix to round the button. Firefox 4 understood the plain <code>border-radius</code> too.</p>
+      <p>Each result matches the desktop release against MDN’s introduction and removal records. The introduction counts, the removal does not. If both spellings work, the standard form wins. “Prefix off” means that enabling prefixes would change the result.</p>
+      <p>The time machine uses the latest release date in each family by the end of a month or the edition date, whichever comes first. If two releases share a date, it uses the higher release index. Changes track each month’s final result for the selected property, including changes in prefix requirements. A family’s first record counts as a change only if it recognises a spelling of the property.</p>
+      <p>These are property-level records. Specific values, quirks, fonts, operating systems and older proprietary workarounds can affect a real page. This illustration cannot reproduce an actual historical rendering engine.</p>
+      <p id="sources-for"></p>
+      <p>Read <a href="https://github.com/mdn/browser-compat-data">MDN Browser Compatibility Data</a> and its <a href="https://github.com/mdn/browser-compat-data/blob/main/LICENSE">CC0 licence</a>. Find the release in <code>browsers</code> under <code>releases</code> and look for <code>__compat.support</code> in the selected property.</p>
+      <p>The page-size comparison uses the last available desktop median in each month from <a href="https://httparchive.org/reports/page-weight">HTTP Archive</a>. Transfer time uses 1,024 bytes per KB and excludes connection and browser delays.</p>
+      <p><strong>Privacy.</strong> Comparisons use bundled data. The browser, month and feature selections stay in this tab and in the shareable fragment of your link. Opening a source visits that site.</p>
+    </section>
+    <!-- common-use-links -->
+  </main>
+  <footer>{{ISSUE_LINK}}</footer>
+  <template id="window">
+    <article class="window">
+      <div class="title"><b class="window-title"></b><span aria-hidden="true">– ▢ ×</span></div>
+      <div class="pick">
+        <label>Browser<select class="family"></select></label>
+        <label>Release<select class="version"></select></label>
+      </div>
+      <div class="address" aria-hidden="true"><span>◀　▶</span><span>sunset.example/~piper/</span></div>
+      <div class="page">
+        <div class="logo">Sunset Club</div>
+        <div class="motto">★　A little corner of the web　★</div>
+        <div class="sample"><span class="sticker">Sign guestbook</span></div>
+        <span class="counter" aria-hidden="true">0 0 0 4 2 1</span>
+      </div>
+      <div class="snapshot"><span class="state"></span><a class="date"></a></div>
+      <div class="readout"><code></code><p></p></div>
+    </article>
+  </template>
+</body>
+</html>

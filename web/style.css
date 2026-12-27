@@ -148,3 +148,12 @@ footer{padding:2rem 0;font-size:.91rem}
  .feature,.feature p,.feature a,.feature .kicker{color:black;background:white}
  .scroll{max-height:none}
 }
+
+#era-control{display:block;margin-top:1rem}
+#era-effect{color:var(--navy);margin-top:.3rem}
+#era-results a{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap;text-decoration:none}
+#era-results a span{text-decoration:underline;text-underline-offset:.2em}
+#era-results strong{font:700 1.2rem var(--mono);color:white}
+#era-results meter{display:block;width:100%;height:1.2rem;margin:.25rem 0 .8rem}
+#era-results p{margin:.3rem 0 .8rem}
+@media print{#era-results strong{color:inherit}}

@@ -1,9 +1,9 @@
 {
   "id": "webhistory",
   "title": "Web History",
-  "description": "Compare web page sizes, JavaScript and HTTP adoption over time. Choose two dates and try downloading a page at dial-up speeds.",
+  "description": "Compare page sizes, JavaScript, HTTPS and browser support over time. Try dial-up speeds or play the Browser Wars guestbook quiz.",
   "category": "explorers",
-  "tags": ["web history","page weight","page size","JavaScript","HTTP Archive","HTTP/2","HTTP/3","HTTPS","mobile","desktop","technology adoption","lazy loading","dial-up","Slow Web","service workers","images"],
+  "tags": ["web history","page weight","page size","JavaScript","HTTP Archive","HTTP/2","HTTP/3","HTTPS","mobile","desktop","technology adoption","lazy loading","dial-up","Slow Web","service workers","images","Browser Wars","CSS","browser compatibility","MDN","guestbook quiz"],
   "icon": "chart-no-axes-combined",
   "url": "/webhistory/",
   "source": "https://github.com/jsdyer/webhistory",
@@ -11,7 +11,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "HTTP Archive reports page sizes, resource requests and technology use in desktop and mobile crawls from 2010 through November 2026.",
+    "detail": "HTTP Archive reports page sizes, resource requests and technology use in desktop and mobile crawls from 2010 through November 2026. Browser Wars uses desktop releases and CSS support records from MDN.",
     "cadence": "Historical edition"
   },
   "dataset": {

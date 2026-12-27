@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 from urllib.parse import urlsplit
 
@@ -97,7 +99,7 @@ def render_page(page, tool, asset_prefix):
     if tool.get("dataset") and slug == "webhistory" and on_coolcode:
         datasets.append({
             "@type": "Dataset", "@id": "https://coolcode.ca/webhistory/#sources",
-            "name": tool["dataset"]["title"], "description": tool["data_info"]["detail"],
+            "name": tool["dataset"]["title"], "description": "Desktop and mobile crawl measures from HTTP Archive, including page sizes, requests and technology adoption.",
             "isBasedOn": "https://httparchive.org/reports/",
             "temporalCoverage": "2010-11-15/2026-11-01",
             "creator": {"@type": "Organization", "name": "HTTP Archive"},
@@ -151,6 +153,12 @@ def build(root=ROOT):
                           url=f'{tool["url"]}{entry["slug"]}/')
             body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
             (directory / "index.html").write_text(body, encoding="utf-8")
+        if tool["id"] == "webhistory" and root == ROOT:
+            lab = root / "merged/browserwars"
+            subprocess.run([sys.executable, str(lab / "scripts/build.py")], check=True)
+            shutil.copytree(lab / "dist", stage / "browserwars")
+            if not (stage / "browserwars/data/compat.json").is_file():
+                raise ValueError("Browser Wars needs its saved MDN edition")
         if is_coolcode(tool):
             finish_navigation(stage)
         (stage / ".nojekyll").touch()

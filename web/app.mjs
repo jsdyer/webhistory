@@ -17,6 +17,41 @@ const option=(text,val)=>new Option(text,val);
 const q=()=>Object.fromEntries(new URLSearchParams(location.hash.slice(1)));
 let metrics,state,url,rate=53.2;
 const badges=['desktop','mobile'];
+let showEra = () => {};
+async function loadBrowsers() {
+  const [{browserMonth}, browserModel, data] = await Promise.all([
+    import('./eras.mjs'), import('./browserwars/model.mjs'),
+    fetch('./browserwars/data/compat.json').then(r => r.json())
+  ]);
+  const db = browserModel.buildIndex(data), select = $('era-effect');
+  for (const [key, item] of Object.entries(db.features)) select.add(option(item.label+' · '+key, key));
+  const requested = q().css;
+  if (Object.hasOwn(db.features,requested)) select.value = requested;
+  else if (Object.hasOwn(db.features, 'transform')) select.value = 'transform';
+  $('era-control').hidden = false;
+  showEra = () => {
+    const box = $('era-results');
+    box.replaceChildren();
+    const months = new Set([state.first.date.slice(0,7), state.last.date.slice(0,7)]);
+    for (const month of months) {
+      const view = browserMonth(db, month, select.value, rate, browserModel);
+      if (!view) {
+        box.append(node('p', month+' falls outside the MDN edition.'));
+        continue;
+      }
+      const label = day(view.through), score = view.supported+' of '+view.available;
+      const a = link('',view.href), bar = node('meter');
+      a.append(node('span',label+' →'), node('strong',score));
+      bar.max = view.available;
+      bar.value = view.supported;
+      bar.setAttribute('aria-label', 'Supported desktop families on '+label);
+      box.append(a, bar);
+    }
+    box.append(node('p','Choose a date to see the releases in MDN’s records.'));
+  };
+  select.onchange = settings;
+  showEra();
+}
 
 function drawGraph(){
   if(!state)return;
@@ -111,7 +146,10 @@ function settings(){
   const args=new URLSearchParams({metric:key,field,from:first.date,to:last.date});
   if(series.unit==='KB'&&rateOk(rate))args.set('kbps',rate);
   if(series.unit!=='KB'&&$('target').value!==''&&$('target').checkValidity())args.set('target',$('target').value);
+  const css = $('era-effect').value || q().css;
+  if (css && css!=='transform' && /^[a-z-]{1,55}$/.test(css)) args.set('css',css);
   const hash='#'+args;
+  showEra();
   $('share').href=hash;
   if(location.hash!==hash)history.replaceState(null,'',hash);
 }
@@ -202,6 +240,11 @@ function render(args){
 }
 function restore(){
   const args=q();
+  const effects=$('era-effect');
+  if(effects.options.length) {
+    effects.value=args.css||'transform';
+    if(effects.selectedIndex<0)effects.selectedIndex=0;
+  }
   rate=rateOk(+args.kbps)?+args.kbps:53.2;
   $('speed').value=rate;
   render(args);
@@ -246,6 +289,9 @@ function start(data){
   $('loading').hidden=true;$('tool').hidden=false;
   const anchor=['#sources','#vancouver'].includes(location.hash) ? location.hash : null;
   restore();
+  loadBrowsers().catch(() => {
+    $('era-results').textContent = 'Compatibility preview unavailable. Open Browser Wars to retry.';
+  });
   if(anchor){
     history.replaceState(null,'',anchor);
     $(anchor.slice(1)).scrollIntoView();

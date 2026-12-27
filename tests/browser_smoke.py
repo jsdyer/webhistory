@@ -162,6 +162,30 @@ def exercise(browser,url,viewport):
     assert page.url.endswith('?view=files#vancouver')
     assert '1,664' in page.inner_text('.vf-files .vf-result')
     check()
+    page.goto(url+'#metric=bytesTotal&from=2013-07-01&to=2026-11-01&kbps=128')
+    page.wait_for_selector('#era-results a')
+    assert '2 of 5' in page.inner_text('#era-results')
+    assert '6 of 6' in page.inner_text('#era-results')
+    page.select_option('#era-effect','filter')
+    assert 'css=filter' in page.url
+    page.click('#era-results a:first-child')
+    page.wait_for_selector('#crawl-card')
+    assert page.input_value('#month')=='2013-07'
+    assert page.input_value('#track-effect')=='filter'
+    assert '921.65 KB' in page.inner_text('#crawl-stats')
+    assert '128 kb/s' in page.inner_text('#crawl-stats')
+    assert page.locator('link[rel=canonical]').get_attribute('href')=='https://coolcode.ca/webhistory/browserwars/'
+    assert page.locator('body').get_attribute('data-tool-id')=='browserwars'
+    check()
+    page.select_option('#year','2004')
+    assert 'No desktop page size' in page.inner_text('#crawl-stats')
+    page.select_option('#year','2013')
+    page.click('#crawl-link')
+    page.wait_for_selector('#era-results a')
+    assert page.input_value('#from')=='2013-07-01'
+    assert page.input_value('#speed')=='128'
+    assert page.input_value('#era-effect')=='filter'
+    check()
     print('Passed',url,viewport,flush=True)
     page.close()
 

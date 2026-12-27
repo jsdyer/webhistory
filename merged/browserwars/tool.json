@@ -1,0 +1,33 @@
+{
+  "id": "browserwars",
+  "title": "Browser Wars",
+  "description": "Style a guestbook button and guess which browsers could draw it. Compare web history month by month.",
+  "category": "media",
+  "tags": [
+    "CSS",
+    "browser history",
+    "web design",
+    "Internet Explorer",
+    "Firefox",
+    "Chrome",
+    "Safari",
+    "Opera",
+    "Edge",
+    "MDN",
+    "vendor prefixes",
+    "time machine",
+    "guestbook game",
+    "text shadow",
+    "retro web",
+    "CSS quiz"
+  ],
+  "icon": "scan-search",
+  "url": "/browserwars/",
+  "source": "https://github.com/jsdyer/browserwars",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "reference",
+    "detail": "MDN Browser Compatibility Data supplies release dates and support records for 30 CSS properties across 641 desktop releases. Your browser draws the illustrations."
+  }
+}
