@@ -155,7 +155,7 @@ def build(root=ROOT):
             body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
             (directory / "index.html").write_text(body, encoding="utf-8")
         if tool["id"] == "webhistory" and root == ROOT:
-            for section in ("browserwars", "pluginera", "mailhistory", "directorydays"):
+            for section in ("browserwars", "pluginera", "mailhistory", "directorydays", "dotcomledger"):
                 lab = root / "merged" / section
                 subprocess.run([sys.executable, str(lab / "scripts/build.py")], check=True)
                 shutil.copytree(lab / "dist", stage / section)

@@ -1,0 +1,41 @@
+{
+  "id": "dotcomledger",
+  "title": "Dot-com Ledger",
+  "description": "Compare how much early web companies earned or lost per $100 of revenue. Find years when an operating loss became a net profit or the reverse.",
+  "category": "disclosures",
+  "tags": [
+    "Internet history",
+    "dot-com bubble",
+    "SEC filings",
+    "company earnings",
+    "revenue",
+    "profit margin",
+    "Amazon",
+    "eBay",
+    "Webvan",
+    "Netflix",
+    "Google",
+    "Yahoo",
+    "Priceline",
+    "Akamai",
+    "Ask Jeeves",
+    "CNET",
+    "DoubleClick",
+    "EarthLink",
+    "InfoSpace",
+    "iVillage",
+    "Monster",
+    "Overstock",
+    "RealNetworks",
+    "VeriSign"
+  ],
+  "icon": "chart-no-axes-combined",
+  "url": "/dotcomledger/",
+  "source": "https://github.com/jsdyer/dotcomledger",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "reference",
+    "detail": "Annual results for 1999–2003 from 18 companies’ US Securities and Exchange Commission filings, including Google’s IPO prospectus."
+  }
+}

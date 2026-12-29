@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-CA" data-theme="cobalt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="{{DESCRIPTION}}">
+  <title>Compare dot-com profits and losses per $100 in revenue · CoolCode</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+  {{VISIT_COUNTER}}
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+<header><a href="https://coolcode.ca/">← CoolCode</a><span>Web history</span><a href="{{SOURCE_URL}}">Code ↗</a></header>
+<main>
+<div class="mast">
+  <div>
+    <div class="eyebrow"><span class="lamp"></span> Corporate filings <span id="range"></span></div>
+    <h1>{{TITLE}}</h1>
+    <p class="intro">Who made money during the dot-com boom? Compare what two early web companies earned or lost for every US$100 in revenue.</p>
+    {{COMMITMENTS}}
+    <div class="old-web-links" role="navigation" aria-label="Internet history" style="display:flex;flex-wrap:wrap;gap:.35rem 1rem;margin:.6rem 0 .85rem;font-size:.9rem;font-weight:700;line-height:1.5">
+      <a id="parent-tool" href="/webhistory/">← Web History</a>
+  <a href="https://coolcode.ca/topics/what-happened-to-old-websites/">Old Web Explorer</a>
+      <a href="https://coolcode.ca/topics/what-happened-to-old-websites/#evening=1999">Spend an evening in 1999 <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+  <div id="stamp" aria-hidden="true"><span>SEC archives</span><b id="total">—</b> annual results</div>
+</div>
+<noscript>Enable JavaScript to explore the figures or <a href="./data/ledger.json">open the data</a>.</noscript>
+<div id="status" role="status">Loading the annual reports…</div>
+<div id="tool" hidden>
+  <section class="controls" aria-label="Compare companies">
+    <div class="inputs">
+      <label>Company<select id="company"></select></label>
+      <button id="swap" aria-label="Swap companies">⇄</button>
+      <label>Compare with<select id="vs"></select></label>
+      <label>Year<select id="year"></select></label>
+      <label>Result<select id="metric"><option value="net">Net income</option><option value="operating">Operating income</option></select></label>
+    </div>
+    <div id="presets" class="presets"></div>
+    <div id="notice" role="status"></div>
+  </section>
+  <section id="spread" tabindex="-1" aria-labelledby="caption">
+    <div class="row banner"><h2 id="caption"></h2><span class="year" id="tag"></span></div>
+    <div class="duo" id="cards"></div>
+    <div id="legend" class="row"><span>← Loss</span><span>Break-even at centre</span><span>Profit →</span></div>
+    <p id="difference" aria-live="polite"></p>
+  </section>
+  <div class="row actions">
+    <p id="explain"></p>
+    <button id="showAtlas">All companies ↓</button><button id="share">Copy comparison link</button>
+    <input id="link" aria-label="Copy this comparison link" readonly hidden>
+  </div>
+  <section class="panel" aria-labelledby="timeline">
+    <div class="row"><h2 id="timeline">Through the boom and bust</h2><div class="muted">Choose any shared year</div></div>
+    <p id="historyCaption"></p>
+    <div id="history"></div>
+    <p class="muted">A dash marks a missing annual record. Only years covered by both companies can be selected.</p>
+  </section>
+  <section class="panel" id="atlas" aria-labelledby="atlasTitle" tabindex="-1">
+    <div class="row">
+      <h2 id="atlasTitle">Who turned a profit?</h2>
+      <div class="lenses">
+        <label>Show
+          <select id="atlasFilter">
+            <option value="all">All companies</option>
+            <option value="recovery">Loss to profit</option>
+            <option value="decline">Profit to loss</option>
+            <option value="split">Net and operating disagree</option>
+          </select>
+        </label>
+        <label>Result
+          <select id="atlasMetric"><option value="net">Net income</option><option value="operating">Operating income</option></select>
+        </label>
+      </div>
+    </div>
+    <p id="atlasSummary" role="status"></p>
+    <div class="row key">
+      <span><b class="plus">+ Profit</b>　<b class="minus">− Loss</b>　0 Even　· Missing</span>
+      <span class="wideKey">US$ per $100 of revenue</span>
+    </div>
+    <div class="gridScroll">
+      <table aria-labelledby="atlasTitle" aria-describedby="atlasHelp" id="atlasTable"></table>
+    </div>
+    <p class="muted" id="atlasHelp">Select a result to compare that company and year. Use the arrow keys within a row. The last row counts profitable companies among those shown with a record that year.</p>
+  </section>
+  <section class="panel" aria-labelledby="peers">
+    <div class="row"><h2 id="peers"></h2><a id="download" download="dotcom-ledger.csv">All years · CSV ↓</a></div>
+    <p id="rankingNote"></p>
+    <div id="ranking"></div>
+    <p class="muted" id="absent"></p>
+  </section>
+  <section class="panel" aria-labelledby="sourceTitle">
+    <h2 id="sourceTitle">Check the original figures</h2>
+    <p>Year ended December 31 · US dollars in thousands. Open the filing and search for the table named in the link.</p>
+    <div id="originals" class="duo"></div>
+    <details open><summary>Why the differences can be so large</summary>
+      <p>Divide the annual net or operating result by reported revenue and multiply by 100. A business with US$1 million in sales and a US$2 million loss lost US$200 per US$100 of sales. A small revenue base can make the ratio look extreme.</p>
+      <p>Companies count revenue differently. A retailer selling an item for $100 might record the full $100. A marketplace facilitating that sale might record only its $10 fee. Equal profits can therefore produce different margins.</p>
+      <p>These figures describe annual company accounts. They do not measure cash flow, stock returns or the earnings on any individual order. All comparisons use nominal US dollars and the selected filings’ historical figures. The companies are a small editorial selection.</p>
+    </details>
+    <p class="muted" id="review"></p>
+    <p class="muted">Your calculations run in this tab. The link contains public company IDs, year and result type. The shared CoolCode header records aggregate visits. Opening a source takes you to the US Securities and Exchange Commission.</p>
+  </section>
+</div>
+<div class="row next"><strong>More from the early web</strong><a href="https://coolcode.ca/mergerdiary/brandtrail/#record=geocities&amp;vs=netscape">Who bought GeoCities? ↗</a><a href="https://coolcode.ca/internetgraveyard/">Follow a shutdown ↗</a></div>
+<!-- common-use-links -->
+</main>
+<footer><a href="{{SOURCE_URL}}">Source and methods ↗</a> {{ISSUE_LINK}}</footer>
+</body></html>

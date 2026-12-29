@@ -1,9 +1,9 @@
 {
   "id": "webhistory",
   "title": "Web History",
-  "description": "Compare web page sizes over time. Test a dial-up connection, try an old inbox or search the 2015 web directory.",
+  "description": "Compare web page sizes and dial-up speeds. Try an old inbox, search a 2015 directory or compare dot-com profits.",
   "category": "explorers",
-  "tags": ["web history","page weight","page size","JavaScript","HTTP Archive","HTTP/2","HTTP/3","HTTPS","mobile","desktop","technology adoption","lazy loading","dial-up","Slow Web","service workers","images","Browser Wars","CSS","browser compatibility","MDN","guestbook quiz","Plugin Era","Flashpoint","Flash games","HTML5","Shockwave","Java applets","Newgrounds","Kongregate","Internet history","browser plug-ins","Mail History","webmail","Hotmail","Gmail","email storage","Directory Days","DMOZ","Open Directory Project","Tranco","website directories","Canadian places"],
+  "tags": ["web history","page weight","page size","JavaScript","HTTP Archive","HTTP/2","HTTP/3","HTTPS","mobile","desktop","technology adoption","lazy loading","dial-up","Slow Web","service workers","images","Browser Wars","CSS","browser compatibility","MDN","guestbook quiz","Plugin Era","Flashpoint","Flash games","HTML5","Shockwave","Java applets","Newgrounds","Kongregate","Internet history","browser plug-ins","Mail History","webmail","Hotmail","Gmail","email storage","Directory Days","DMOZ","Open Directory Project","Tranco","website directories","Canadian places","Dot-com Ledger","dotcomledger","dot-com bubble","SEC filings","company earnings","revenue","profit margin","Amazon","eBay","Webvan","Netflix","Google","Yahoo","Priceline","Akamai","Ask Jeeves","CNET","DoubleClick","EarthLink","InfoSpace","iVillage","Monster","Overstock","RealNetworks","VeriSign"],
   "icon": "chart-no-axes-combined",
   "url": "/webhistory/",
   "source": "https://github.com/jsdyer/webhistory",
@@ -11,7 +11,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "HTTP Archive reports page sizes, resource requests and technology use in desktop and mobile crawls from 2010 through November 2026. Browser Wars uses desktop releases and CSS support records from MDN. Plugin Era compares Flashpoint Archive records from March 2024 and December 2026. Mail History uses dated provider announcements. Directory Days compares the March 2015 DMOZ directory with the December 2026 Tranco top million.",
+    "detail": "HTTP Archive reports page sizes, resource requests and technology use in desktop and mobile crawls from 2010 through November 2026. Browser Wars uses desktop releases and CSS support records from MDN. Plugin Era compares Flashpoint Archive records from March 2024 and December 2026. Mail History uses dated provider announcements. Directory Days compares the March 2015 DMOZ directory with the December 2026 Tranco top million. Dot-com Ledger covers annual results from 18 companies’ SEC filings for 1999–2003.",
     "cadence": "Historical edition"
   },
   "dataset": {

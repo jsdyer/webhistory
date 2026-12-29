@@ -179,5 +179,6 @@ footer{padding:2rem 0;font-size:.91rem}
 @media(max-width:550px){
   .history-links{display:grid;grid-template-columns:1fr 1fr;font-size:.85rem}
   .history-links a{padding:.58rem .2rem}
+  #dotcom-ledger{grid-column:1/-1}
   .old-web-links{font-size:.81rem;gap:.24rem .7rem}
 }

@@ -3,7 +3,7 @@
 [Compare web pages across time](https://coolcode.ca/webhistory/). A fixed edition of HTTP Archive’s global web crawls makes the comparison independent of any particular current month's report.
 
 <!-- coolcode:guide -->
-Try the same page weight on a 53.2 kb/s modem and a faster connection. Open Slow Web to replay the transfer. Switch to JavaScript and select the 90th percentile, or explore when half of requests used HTTPS. Select two crawl dates and compare desktop with mobile. In Browser Wars, see which desktop browsers could tilt a guestbook button during those same months. Open Plugin Era to compare Flash and HTML5 arcade records by release year. Use Mail History to check whether a message the size of a typical web page would fit in a 2 MB inbox. In Directory Days, compare Vancouver’s 2015 website listings with its distinct hostnames. The sample of sites changes over time.
+Try the same page weight on a 53.2 kb/s modem and a faster connection. Open Slow Web to replay the transfer. Switch to JavaScript and select the 90th percentile, or explore when half of requests used HTTPS. Select two crawl dates and compare desktop with mobile. In Browser Wars, see which desktop browsers could tilt a guestbook button during those same months. Open Plugin Era to compare Flash and HTML5 arcade records by release year. Use Mail History to check whether a message the size of a typical web page would fit in a 2 MB inbox. In Directory Days, compare Vancouver’s 2015 website listings with its distinct hostnames. The sample of sites changes over time. Open Dot-com Ledger to see how much Amazon and eBay earned or lost per US$100 of revenue in 2000.
 <!-- /coolcode:guide -->
 
 ## Browser Wars
@@ -79,3 +79,14 @@ Only aggregate JSON goes to standard output. File numbers are local ordinals in 
 - Hourly and scheme counts include responses and revisits. Distinct HTTP(S) targets use exact target URI bytes across those two types. A target may be an image or script. It need not represent a page.
 - HTTP status and format are for response records only. Classification uses at most the initial 64 KiB of a block and fixed format groups. Unknown headers are counted explicitly. Block sizes include HTTP headers where present.
 - Direct links match an explicit WARC-Refers-To ID to one WARC-Record-ID anywhere in the set. File pairs use source file then target file. The separate content comparison tests exact WARC-Payload-Digest header equality against response records. A same-file match takes precedence if both locations match. Neither measure verifies replay or identifies every dependency.
+
+## Dot-com Ledger section
+
+[Open Dot-com Ledger](https://coolcode.ca/webhistory/dotcomledger/) · [Source, inputs and refresh instructions](merged/dotcomledger/README.md) · [Original revision](https://github.com/jsdyer/dotcomledger/tree/00493c9fc5ab5bd8a035035690ab5f6a828bcf39)
+
+Maintain this section in `merged/dotcomledger/`. The host build runs its offline build before publishing both tools together. Existing URLs under `/dotcomledger/` redirect to the same relative paths in the section. Keep its original counter ID, saved settings and data filenames so Web History can report the two sections separately and together. The archived repository holds earlier commits. This section has no scheduled collector.
+
+```sh
+(cd merged/dotcomledger && node --test tests/*.test.mjs && python3 -m unittest discover -s tests && python3 scripts/build.py && python3 tests/browser_smoke.py)
+python3 scripts/build.py
+```
